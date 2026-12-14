@@ -1,0 +1,636 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>휴먼플러스 메인 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: 도면(blueprint) 위에 층층이 쌓이는 건물 = 수주→경영까지 쌓이는 데이터. 히어로 한 곳만 3D, 나머지는 평면+아이소메트릭 */
+:root{
+  --paper:#F4F6FA; --surface:#FFFFFF; --ink:#101A33; --muted:#56607A; --line:#D9DFEA;
+  --navy:#1D3A8A; --navy-ink:#FFFFFF; --green:#6FAE2E; --green-soft:#E7F2DA;
+  --grid:rgba(29,58,138,.07); --placeholder:#B4610F; --placeholder-bg:#FFF4E6;
+  --font-sans:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; /* 웹폰트 없이 기기 기본 한글 글꼴 사용: 다운로드 0KB */
+  --font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Roboto Mono",monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0C1222; --surface:#121A2E; --ink:#E8ECF5; --muted:#9AA5BF; --line:#25304A;
+  --navy:#7FA0F5; --navy-ink:#0C1222; --green:#93D152; --green-soft:#1C2A17;
+  --grid:rgba(127,160,245,.08); --placeholder:#F2B266; --placeholder-bg:#2A2013; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0C1222; --surface:#121A2E; --ink:#E8ECF5; --muted:#9AA5BF; --line:#25304A;
+  --navy:#7FA0F5; --navy-ink:#0C1222; --green:#93D152; --green-soft:#1C2A17;
+  --grid:rgba(127,160,245,.08); --placeholder:#F2B266; --placeholder-bg:#2A2013; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.skip{position:absolute;left:-999px;top:8px}
+.skip:focus{left:16px;z-index:50;background:var(--surface);padding:8px 12px}
+
+/* 시안 표기 */
+.draftbar{background:var(--ink);color:var(--paper);font-size:13px;text-align:center;padding-block:6px}
+.ph{display:inline-block;border:1px dashed var(--placeholder);background:var(--placeholder-bg);color:var(--placeholder);border-radius:6px;padding:0 6px;font-size:.9em}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{font-weight:700;font-size:22px;text-decoration:none;color:var(--navy);letter-spacing:-.03em}
+.logo b{color:var(--green)}
+.menu{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu>li{position:relative}
+.menu a,.menu button{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font:inherit;font-size:15px;font-weight:500;background:none;border:0;color:var(--ink);cursor:pointer}
+.menu a:hover,.menu button:hover{background:var(--grid)}
+.mega{position:absolute;top:100%;left:-120px;width:640px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(16,26,51,.14);padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 24px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s}
+.menu li:hover .mega,.menu li:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega h4{margin:0 0 6px;font-size:12px;font-family:var(--font-mono);color:var(--muted);font-weight:500;letter-spacing:.06em}
+.mega a{padding:6px 8px;margin-inline:-8px}
+.mega a strong{display:block;font-size:15px}
+.mega a span{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--navy);color:var(--navy-ink)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--navy)}
+.nav .btn{min-height:42px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:20px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:64px 40px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:700;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--navy);background:linear-gradient(transparent 62%,var(--green-soft) 62%)}
+.hero .lead{margin-top:18px;font-size:18px;color:var(--muted);max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero .note{margin-top:14px;font-size:13px;color:var(--muted)}
+.visual{position:relative;aspect-ratio:1.15/1;width:100%;max-width:100%}
+.visual svg,.visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.visual canvas{opacity:0;transition:opacity .8s}
+.visual.live canvas{opacity:1}
+.visual.live svg.iso{opacity:0;transition:opacity .6s}
+.fl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;pointer-events:none;white-space:nowrap;transition:opacity .3s;will-change:transform}
+.fl::before{content:"";width:28px;height:1px;background:var(--muted)}
+.fl .tag{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.fl .t{font-weight:600;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.fl .d{font-size:12px;color:var(--muted)}
+.fl.on .t{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.fl.on::before{background:var(--green)}
+
+/* Trust strip */
+.trust{border-block:1px solid var(--line);background:var(--surface)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding-block:26px;padding-inline:20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .n{font-size:34px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--navy)}
+.stat .n small{font-size:16px;font-weight:600;margin-left:2px}
+.stat .l{font-size:14px;color:var(--muted)}
+.logos{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding-block:18px 26px;border-top:1px dashed var(--line)}
+.logos .mono{margin-right:8px}
+.logos span.c{font-weight:600;color:var(--muted);font-size:15px;opacity:.85}
+
+/* Sections */
+section.block{padding-block:88px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.head h2{font-size:clamp(26px,3vw,36px);margin-top:8px}
+.head p{color:var(--muted);max-width:32em}
+
+/* Audience */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.aud a{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-decoration:none;transition:border-color .2s,transform .2s}
+.aud a:hover{border-color:var(--navy);transform:translateY(-3px)}
+.aud svg{width:96px;height:72px}
+.aud h3{font-size:20px}
+.aud p{color:var(--muted);font-size:15px}
+.aud .go{margin-top:auto;font-weight:600;color:var(--navy);font-size:15px}
+
+/* Product map */
+.pmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.pcol{padding:22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.pcol:first-child{border-left:0}
+.pcol .mono{color:var(--navy)}
+.pcol a{text-decoration:none;display:block;padding:10px;margin-inline:-10px;border-radius:8px}
+.pcol a:hover{background:var(--grid)}
+.pcol strong{display:block;font-size:16px}
+.pcol span{display:block;font-size:14px;color:var(--muted);line-height:1.5}
+.flow{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.flow b{font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+
+/* Cases */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px}
+.case .who{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.case .who strong{font-size:17px}
+.pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--green-soft);color:var(--ink)}
+.case h3{font-size:19px}
+.case dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.case dt{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding-top:3px;letter-spacing:.06em}
+.case dd{margin:0}
+.metric{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:baseline;gap:10px}
+.metric .big{font-size:26px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.metric .ph{font-size:13px}
+
+/* AI */
+.ai{background:var(--ink);color:var(--paper)}
+.ai .head p,.ai .mono{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.ai ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.ai li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--paper) 15%,transparent)}
+.ai li b{font-family:var(--font-mono);font-size:12px;color:var(--green);letter-spacing:.08em;padding-top:3px}
+.chat{background:color-mix(in srgb,var(--paper) 6%,transparent);border:1px solid color-mix(in srgb,var(--paper) 16%,transparent);border-radius:14px;padding:20px;display:grid;gap:12px;font-size:15px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;line-height:1.55}
+.msg.me{justify-self:end;background:var(--green);color:#0C1222}
+.msg.bot{background:color-mix(in srgb,var(--paper) 10%,transparent)}
+.msg.bot table{border-collapse:collapse;margin-top:8px;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
+.msg.bot td{padding:3px 6px;border-top:1px solid color-mix(in srgb,var(--paper) 15%,transparent)}
+.msg.bot td:last-child{text-align:right}
+.chat .cap{font-size:12px;color:color-mix(in srgb,var(--paper) 60%,transparent)}
+
+/* Steps CTA */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.step .mono{color:var(--green)}
+.step h3{font-size:19px}
+.step p{color:var(--muted);font-size:15px}
+.step .btn{margin-top:auto;align-self:flex-start}
+.step.main{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{font:inherit;font-weight:400;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-height:48px}
+.f textarea{min-height:110px;resize:vertical}
+.f .agree{display:flex;gap:8px;align-items:center;font-weight:500}
+.f .agree input{min-height:auto;width:20px;height:20px}
+.f .ok{grid-column:1/-1;font-size:14px;color:var(--navy);font-weight:600}
+.promise{display:grid;gap:12px;margin-top:20px;font-size:15px}
+.promise div{display:flex;gap:10px}
+.promise b{color:var(--green)}
+
+
+/* Location */
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.addr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:14px}
+.addr .a{font-size:18px;font-weight:600;line-height:1.5}
+.addr .row{display:flex;flex-wrap:wrap;gap:8px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mapbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line)}
+.mapbtn.naver{background:#03C75A;color:#fff;border-color:#03C75A}
+.mapbtn.kakao{background:#FEE500;color:#191919;border-color:#FEE500}
+.mapbtn i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:13px;background:rgba(255,255,255,.25)}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.how li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px}
+.how b{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.06em;padding-top:2px}
+@media (max-width:960px){.loc{grid-template-columns:1fr}}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--surface);padding-block:40px;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.fgrid p{line-height:1.8}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:flex-end;align-content:start}
+.flinks a{text-decoration:none}
+.flinks a.privacy{color:var(--ink);font-weight:700}
+
+/* Responsive */
+@media (max-width:960px){
+  .menu,.nav .btn{display:none}
+  .burger{display:block}
+  .hero-grid{grid-template-columns:1fr;padding-block:40px 24px}
+  .visual{aspect-ratio:1/1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-left:0;padding-left:0}
+  .aud,.cases,.steps{grid-template-columns:1fr}
+  .pmap{grid-template-columns:1fr 1fr}
+  .pcol:nth-child(3){border-left:0}
+  .pcol:nth-child(n+3){border-top:1px solid var(--line)}
+  .ai-grid,.contact,.fgrid{grid-template-columns:1fr}
+  .flinks{justify-content:flex-start}
+  section.block{padding-block:64px}
+  .fl .d{display:none}
+}
+@media (max-width:560px){
+  .pmap{grid-template-columns:1fr}
+  .pcol{border-left:0;border-top:1px solid var(--line)}
+  .pcol:first-child{border-top:0}
+  form.f{grid-template-columns:1fr}
+  .fl .tag{display:none}
+  .fl::before{width:14px}
+  .fl .t{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="draftbar">휴먼플러스 메인 페이지 리뉴얼 시안입니다. <span class="ph">점선 표시</span>는 실제 정보로 채워야 하는 자리예요.</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="휴먼플러스 홈">Human<b>+</b></a>
+    <ul class="menu">
+      <li><button type="button" aria-haspopup="true">건설 솔루션</button>
+        <div class="mega" role="menu">
+          <div><h4>경영관리</h4>
+            <a href="#products"><strong>vPlusERP</strong><span>수주부터 원가·재무·경영까지</span></a>
+            <a href="#products"><strong>vPlus Partner</strong><span>전자입찰·전자계약·전자기성</span></a></div>
+          <div><h4>현장·사업관리</h4>
+            <a href="#products"><strong>vPlus PMIS</strong><span>공정·사업비·문서 통합 관리</span></a>
+            <a href="#products"><strong>vPlus SWP</strong><span>해외 EPC 공정·문서 협업 (P6 연계)</span></a></div>
+          <div><h4>분양·임대·하자</h4>
+            <a href="#products"><strong>vPlus 분양 · 임대 · 하자</strong><span>계약·수납·입주부터 사후관리까지</span></a></div>
+          <div><h4>안전·AI</h4>
+            <a href="#products"><strong>vPlus 안전 · SHIELD</strong><span>KOSHA-MS 안전보건, CCTV·IoT 관제</span></a>
+            <a href="#ai"><strong>vPlus AI</strong><span>ERP와 대화하는 업무 AI</span></a></div>
+        </div></li>
+      <li><a href="#audience">공공 IT</a></li>
+      <li><a href="#audience">운영·컨설팅</a></li>
+      <li><a href="#cases">고객사례</a></li>
+      <li><a href="#footer">회사소개</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact">도입 상담</a>
+    <button class="burger" type="button" aria-label="메뉴 열기">☰</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="mono">건설 ERP · 사업관리 · 업무 AI</p>
+      <h1>수주부터 원가·손익까지,<br><em>한 흐름</em>으로 잇습니다.</h1>
+      <p class="lead">휴먼플러스는 2010년부터 건설사의 업무를 시스템으로 만들어 왔습니다. 현장에서 한 번 입력한 정보가 본사의 원가와 경영 판단까지 이어지도록, vPlusERP와 10개 건설 전용 솔루션으로 구축하고 운영합니다.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact">도입 상담 신청</a>
+        <a class="btn btn-ghost" href="#steps">제품 소개서 받기</a>
+      </div>
+      <p class="note">평일 기준 1영업일 안에 담당 컨설턴트가 연락드립니다. <span class="ph">응답 기준 확인 필요</span></p>
+    </div>
+    <div class="visual" id="visual" aria-label="한 층씩 쌓이는 건물 그림. 아래층부터 수주·영업, 현장·예산, 집행·원가, 원가·손익, 경영실적 순서로 데이터가 이어집니다." role="img">
+      <svg class="iso" id="iso" aria-hidden="true"></svg>
+      <div id="labels" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="신뢰 지표">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">61<small>곳</small></div><div class="l">함께해 온 고객사·기관</div></div>
+      <div class="stat"><div class="n">102<small>건</small></div><div class="l">프로젝트 수행실적</div></div>
+      <div class="stat"><div class="n">16<small>년</small></div><div class="l">2010년 설립 이후 건설 정보화 한 분야</div></div>
+      <div class="stat"><div class="n">10<small>개</small></div><div class="l">건설 전용 vPlus 솔루션</div></div>
+    </div>
+    <div class="logos">
+      <span class="mono">주요 고객</span>
+      <span class="c">롯데건설</span><span class="c">한화건설</span><span class="c">DL이앤씨</span><span class="c">태영건설</span><span class="c">GS건설</span><span class="c">한국수자원공사</span><span class="c">현대엔지니어링</span><span class="c">CJ대한통운</span>
+      <span class="ph">실제 로고 이미지로 교체 (사용 허락 필요)</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="audience">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono">어떤 조직이신가요</p><h2>필요한 것부터 바로 찾으세요</h2></div>
+      <p>건설사, 시행·임대 사업자, 공공기관은 확인하는 정보가 다릅니다. 해당하는 쪽으로 들어가면 맞는 솔루션과 사례만 보여 드립니다.</p>
+    </div>
+    <div class="aud">
+      <a href="#products">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 50 48 64 76 50 48 36Z" fill="var(--green-soft)"/><path d="M28 46V22L48 32V56M48 32 68 22V46M28 22 48 12 68 22"/><path d="M36 26v20M58 27v20" opacity=".5"/><path d="M80 10v40M80 10H58M80 14l-8-4" stroke="var(--navy)"/></g></svg>
+        <h3>건설사</h3>
+        <p>종합·전문건설사의 ERP 구축, 원가관리, 전자조달, 현장 안전관리.</p>
+        <span class="go">vPlusERP 중심으로 보기 →</span>
+      </a>
+      <a href="#products">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 52 48 68 82 52 48 36Z" fill="var(--green-soft)"/><path d="M24 48V28L40 20V56M40 20 56 28V52M56 28 72 20V44M48 36V58" opacity=".9"/><rect x="28" y="32" width="6" height="6"/><rect x="60" y="30" width="6" height="6"/></g></svg>
+        <h3>시행·신탁·임대 사업자</h3>
+        <p>분양 계약·수납, 임대 계약·퇴실정산, 하자 접수와 보수 이력 관리.</p>
+        <span class="go">분양·임대·하자 솔루션 보기 →</span>
+      </a>
+      <a href="#audience">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 52 48 66 80 52 48 38Z" fill="var(--green-soft)"/><path d="M24 50V30M36 55V34M60 55V34M72 50V30M20 30 48 16 76 30Z"/><path d="M20 30h56" stroke="var(--navy)"/></g></svg>
+        <h3>공공기관</h3>
+        <p>공공 EPMS, 건설사업관리시스템 고도화, ISP·ISMP 컨설팅과 운영(ITO).</p>
+        <span class="go">공공 IT 서비스 보기 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="products" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono">vPlus 솔루션</p><h2>업무 단위로 정리한 제품 지도</h2></div>
+      <p>제품 이름보다 하는 일을 먼저 보여 줍니다. 모든 솔루션은 vPlusERP와 데이터로 연결됩니다.</p>
+    </div>
+    <div class="pmap">
+      <div class="pcol"><span class="mono">경영관리</span>
+        <a href="#contact"><strong>vPlusERP</strong><span>수주·공사·원가·재무·경영을 하나로 연결하는 건설 ERP</span></a>
+        <a href="#contact"><strong>vPlus Partner</strong><span>원청과 협력사를 잇는 전자입찰·계약·기성</span></a></div>
+      <div class="pcol"><span class="mono">현장·사업관리</span>
+        <a href="#contact"><strong>vPlus PMIS</strong><span>발주처·감리·시공사의 공정·사업비·문서 관리</span></a>
+        <a href="#contact"><strong>vPlus SWP</strong><span>해외 EPC 현장의 진도와 도서 협업, Primavera P6 연계</span></a></div>
+      <div class="pcol"><span class="mono">분양·임대·하자</span>
+        <a href="#contact"><strong>vPlus 분양</strong><span>계약·수납·옵션·대출과 회계 연결</span></a>
+        <a href="#contact"><strong>vPlus 임대</strong><span>계약·수금·입주·퇴실정산</span></a>
+        <a href="#contact"><strong>vPlus 하자</strong><span>하자 접수부터 보수 결과, 업체별 현황</span></a></div>
+      <div class="pcol"><span class="mono">안전·AI</span>
+        <a href="#contact"><strong>vPlus 안전</strong><span>KOSHA-MS 기반 위험성평가·교육·점검</span></a>
+        <a href="#contact"><strong>vPlus SHIELD</strong><span>CCTV·IoT로 현장 위험을 감지하고 전파</span></a>
+        <a href="#ai"><strong>vPlus AI</strong><span>화면 안내, 대화형 업무 처리, 사내 규정 검색</span></a></div>
+    </div>
+    <div class="flow" aria-label="ERP 데이터 흐름"><span class="mono">데이터 흐름</span><b>수주·영업</b>→<b>현장·예산</b>→<b>집행·원가</b>→<b>원가·손익</b>→<b>경영실적</b></div>
+  </div>
+</section>
+
+<section class="block" id="cases" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono">고객사례</p><h2>도입 전 문제와 도입 후 변화</h2></div>
+      <p>보도자료 대신 과제, 해결 방식, 성과를 같은 틀로 보여 줍니다. <span class="ph">성과 수치는 고객 확인 후 입력</span></p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="who"><strong>라온건설</strong><span class="pill">중견 건설 · ERP</span></div>
+        <h3>본사와 현장의 데이터를 하나의 ERP로</h3>
+        <dl>
+          <dt>과제</dt><dd>본사·현장 정보 단절, 부서별로 다른 업무 기준</dd>
+          <dt>해결</dt><dd>vPlusERP 기반 전사 프로세스 표준화와 통합 ERP 구축</dd>
+          <dt>상태</dt><dd>구축 진행 중</dd>
+        </dl>
+        <div class="metric"><span class="big">○○일</span><span class="ph">월 결산 단축 기간 (예시)</span></div>
+      </article>
+      <article class="case">
+        <div class="who"><strong>까뮤이앤씨</strong><span class="pill">업무 자동화 · RPA</span></div>
+        <h3>반복되는 현장 행정을 로봇이 대신</h3>
+        <dl>
+          <dt>과제</dt><dd>KISCON 통보, CSI 입력 등 시간이 많이 드는 반복 업무</dd>
+          <dt>해결</dt><dd>포스코DX A.WORKS로 자동화하고 ERP와 연계</dd>
+          <dt>상태</dt><dd>구축 완료</dd>
+        </dl>
+        <div class="metric"><span class="big">○○시간</span><span class="ph">월 절감 업무시간 (예시)</span></div>
+      </article>
+      <article class="case">
+        <div class="who"><strong>에코시티개발</strong><span class="pill">임대관리</span></div>
+        <h3>늘어나는 임대 사업지를 한 시스템에서</h3>
+        <dl>
+          <dt>과제</dt><dd>임대 현장 증가로 계약·수금 관리 부담 확대</dd>
+          <dt>해결</dt><dd>vPlus 임대로 계약부터 퇴실정산까지 표준화</dd>
+          <dt>상태</dt><dd>구축 완료</dd>
+        </dl>
+        <div class="metric"><span class="big">○○%</span><span class="ph">수납 처리 시간 감소 (예시)</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block ai" id="ai">
+  <div class="wrap ai-grid">
+    <div>
+      <p class="mono">vPlus AI</p>
+      <h2 style="font-size:clamp(26px,3vw,36px);margin-top:8px">ERP에 묻고, 대화로 처리합니다</h2>
+      <ul>
+        <li><b>ASSIST</b><span>지금 보는 ERP 화면의 사용법과 업무 순서를 안내하고, 조회한 내역을 요약합니다.</span></li>
+        <li><b>AGENT</b><span>"이번 달 경비 처리해 줘"처럼 대화로 업무를 실행합니다.</span></li>
+        <li><b>LIBRARY</b><span>사내 문서와 규정을 찾아 근거와 함께 답합니다.</span></li>
+      </ul>
+    </div>
+    <div class="chat" aria-label="vPlus AI 대화 예시">
+      <div class="msg me">이번 달 A현장 원가 집행 현황 요약해 줘</div>
+      <div class="msg bot">A현장 11월 집행 원가는 실행예산 대비 92%입니다. 자재비 비중이 가장 크게 늘었어요.
+        <table><tr><td>재료비</td><td>4.82억</td></tr><tr><td>노무비</td><td>2.15억</td></tr><tr><td>외주비</td><td>6.40억</td></tr></table>
+      </div>
+      <div class="msg me">자재비가 늘어난 이유는?</div>
+      <div class="msg bot">철근 단가 변동분 0.31억이 10월 말 반영됐습니다. 관련 변경계약 2건을 열어 드릴까요?</div>
+      <p class="cap">화면은 활용 예시이며 수치는 가상입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="steps">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono">검토 단계별 안내</p><h2>어디쯤 계신가요?</h2></div>
+      <p>바로 상담이 부담스럽다면 자료부터 받아 보세요.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="mono">정보 수집 중</span><h3>제품 소개서</h3><p>vPlusERP 기능, 구축 절차, 운영 방식을 정리한 PDF를 이메일로 보내 드립니다.</p><a class="btn btn-ghost" href="#contact">소개서 받기</a></div>
+      <div class="step"><span class="mono">비교 검토 중</span><h3>도입 체크리스트·데모 영상</h3><p>현재 업무에서 무엇을 확인해야 하는지, 실제 화면은 어떤지 먼저 보세요.</p><a class="btn btn-ghost" href="#contact">데모 영상 보기</a></div>
+      <div class="step main"><span class="mono">도입 준비</span><h3>맞춤 데모·도입 상담</h3><p>귀사의 업무와 데이터 기준으로 화면을 시연하고 구축 범위를 함께 정합니다.</p><a class="btn btn-primary" href="#contact">도입 상담 신청</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact" style="padding-top:0">
+  <div class="wrap contact">
+    <div>
+      <p class="mono">도입 상담</p>
+      <h2 style="font-size:clamp(26px,3vw,36px);margin-top:8px">해결하고 싶은 업무를 알려 주세요</h2>
+      <div class="promise">
+        <div><b>01</b><span>1영업일 안에 담당 컨설턴트가 연락드립니다.</span></div>
+        <div><b>02</b><span>현재 업무와 시스템을 듣고 검토 범위를 정리해 드립니다.</span></div>
+        <div><b>03</b><span>필요하면 맞춤 데모 일정을 잡습니다.</span></div>
+      </div>
+      <p style="margin-top:24px;font-size:15px">전화 상담 <strong style="font-size:20px;color:var(--navy)">02-718-1500</strong></p>
+    </div>
+    <form class="f" id="f">
+      <label for="p">관심 제품·서비스
+        <select id="p"><option>vPlusERP</option><option>분양·임대·하자</option><option>PMIS·SWP</option><option>안전·SHIELD</option><option>vPlus AI</option><option>공공 IT·컨설팅</option><option>제품 소개서만 받기</option></select></label>
+      <label for="e">답변받을 이메일<input id="e" type="email" required placeholder="name@company.co.kr"></label>
+      <label for="c">회사·기관명 (선택)<input id="c" placeholder="예: ○○건설"></label>
+      <label for="t">연락처 (선택)<input id="t" placeholder="010-0000-0000"></label>
+      <label for="m" class="full">문의 내용<textarea id="m" required placeholder="필요한 업무와 검토 중인 범위를 적어 주세요."></textarea></label>
+      <label class="agree full" for="a"><input id="a" type="checkbox" required> [필수] 개인정보 수집·이용에 동의합니다.</label>
+      <button class="btn btn-primary full" type="submit">상담 신청하기</button>
+      <p class="ok full" id="ok" hidden>시안용 폼이라 실제로 전송되지는 않습니다.</p>
+    </form>
+  </div>
+</section>
+
+<section class="block" id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono">찾아오시는 길</p><h2>당산SK V1센터 W동 13층</h2></div>
+      <p>버튼을 누르면 휴대폰의 지도 앱에서 바로 길찾기를 시작할 수 있어요.</p>
+    </div>
+    <div class="loc">
+      <div class="addr">
+        <p class="a" id="addr">서울특별시 영등포구 당산로41길 11<br>당산SK V1센터 W동 1303호</p>
+        <div class="maps">
+          <a class="mapbtn naver" href="https://map.naver.com/p/search/%EB%8B%B9%EC%82%B0SK%20V1%EC%84%BC%ED%84%B0" target="_blank" rel="noopener"><i>N</i>네이버지도</a>
+          <a class="mapbtn kakao" href="https://map.kakao.com/link/search/%EB%8B%B9%EC%82%B0SK%20V1%EC%84%BC%ED%84%B0" target="_blank" rel="noopener"><i>K</i>카카오맵</a>
+        </div>
+        <div class="row">
+          <button class="copy" type="button" id="copyAddr">주소 복사</button>
+          <span style="font-size:14px;color:var(--muted);align-self:center">대표전화 02-718-1500</span>
+        </div>
+      </div>
+      <ul class="how">
+        <li><b>지하철</b><span>2·9호선 당산역에서 걸어서 이동 <span class="ph">출구 번호·도보 시간 확인</span></span></li>
+        <li><b>버스</b><span><span class="ph">가까운 정류장과 노선 입력</span></span></li>
+        <li><b>자동차</b><span>건물 지하주차장 이용 <span class="ph">방문 주차 등록 방법 확인</span></span></li>
+        <li><b>방문 전</b><span>로비에서 W동 엘리베이터로 13층에 내리시면 됩니다. <span class="ph">출입 절차 확인</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="wrap fgrid">
+    <div>
+      <p><strong style="color:var(--ink)">㈜휴먼플러스</strong> · 대표이사 유운영, 신호철 · 사업자등록번호 <span class="ph">000-00-00000</span></p>
+      <p>서울특별시 영등포구 당산로41길 11 당산SK V1센터 W동 1303호</p>
+      <p>TEL 02-718-1500 · FAX 02-718-1300 · 이메일 <span class="ph">대표 이메일 입력</span></p>
+      <p style="margin-top:10px">© 2026 Human Plus. All rights reserved.</p>
+    </div>
+    <nav class="flinks" aria-label="하단 메뉴">
+      <a class="privacy" href="#footer">개인정보처리방침</a><a href="#footer">상담 개인정보 처리 안내</a><a href="#footer">회사소개</a><a href="#cases">고객사례</a><a href="#footer">vPlusZine</a><a href="#location">찾아오시는 길</a><a href="#footer">서비스요청(CSR)</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 층 정보: 아래층부터 ERP 데이터 흐름
+  const FLOORS=[
+    {t:'수주·영업',d:'입찰부터 도급계약까지'},
+    {t:'현장·예산',d:'실행을 위한 기준'},
+    {t:'집행·원가',d:'매일 쌓이는 현장 정보'},
+    {t:'원가·손익',d:'숫자로 드러나는 변화'},
+    {t:'경영실적',d:'다음 결정을 위한 근거'}];
+  const FH=3600; // 층고 mm, 도면 표기용
+  const labelsEl=document.getElementById('labels');
+  const labels=FLOORS.map((f,i)=>{const el=document.createElement('div');el.className='fl';
+    el.innerHTML='<span class="tag">FL.0'+(i+1)+' EL+'+(i*FH).toLocaleString('en-US')+'</span><span class="t">'+f.t+'</span><span class="d">'+f.d+'</span>';
+    labelsEl.appendChild(el);return el});
+
+  // --- 정적 아이소메트릭 (첫 화면, 모바일, 저사양 기본) ---
+  const svg=document.getElementById('iso');
+  const W=3.4,D=2.6,GAP=1.25,S=42,C=Math.cos(Math.PI/6),Sn=.5;
+  const iso=(x,y,z)=>[(x-z)*C*S,((x+z)*Sn-y)*S];
+    const ns='http://www.w3.org/2000/svg'; let html='';
+  const poly=(pts,cls)=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" '+cls+'/>';
+  // 바닥 그리드
+  for(let g=-3;g<=3;g++){const a=iso(g,0,-3),b=iso(g,0,3),c=iso(-3,0,g),e=iso(3,0,g);
+    html+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="var(--line)" stroke-width="1"/>';
+    html+='<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="var(--line)" stroke-width="1"/>';}
+  const anchors=[];
+  for(let i=0;i<FLOORS.length;i++){const y=i*GAP;
+    const top=[iso(-W/2,y,-D/2),iso(W/2,y,-D/2),iso(W/2,y,D/2),iso(-W/2,y,D/2)];
+    // 기둥
+    if(i>0){[[-W/2,-D/2],[W/2,-D/2],[W/2,D/2],[-W/2,D/2],[0,D/2],[W/2,0]].forEach(([x,z])=>{const a=iso(x,y-GAP,z),b=iso(x,y,z);
+      html+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="var(--muted)" stroke-width="1.2" opacity=".7"/>';});}
+    html+=poly(top,'fill="'+(i===FLOORS.length-1?'var(--green-soft)':'var(--surface)')+'" fill-opacity=".6" stroke="var(--navy)" stroke-width="1.6"');
+    anchors.push(iso(W/2,y,-D/2));
+  }
+  // 타워크레인
+  const m0=iso(-3.2,0,2.6),m1=iso(-3.2,6.4,2.6),j1=iso(-3.2,6.4,-1.2),j0=iso(-3.2,6.4,3.8),hk=iso(-3.2,6.4,-.6),h=iso(-3.2,5.2,-.6);
+  html+='<g stroke="var(--navy)" stroke-width="1.4" fill="none"><line x1="'+m0[0]+'" y1="'+m0[1]+'" x2="'+m1[0]+'" y2="'+m1[1]+'"/><line x1="'+j0[0]+'" y1="'+j0[1]+'" x2="'+j1[0]+'" y2="'+j1[1]+'"/><line x1="'+hk[0]+'" y1="'+hk[1]+'" x2="'+h[0]+'" y2="'+h[1]+'" stroke="var(--green)"/></g>';
+  svg.innerHTML=html;
+  const xs=[iso(-3,0,3)[0],iso(3,0,-3)[0]],ys=[iso(-W/2,(FLOORS.length-1)*GAP,-D/2)[1],m1[1],iso(3,0,3)[1]];
+  const minX=Math.min(...xs,m0[0])-10,maxX=Math.max(...xs)+10,minY=Math.min(...ys)-20,maxY=Math.max(...ys)+10;
+  const vb=[minX,minY,(maxX-minX)*1.6,maxY-minY]; svg.setAttribute('viewBox',vb.join(' ')); svg.setAttribute('preserveAspectRatio','xMinYMid meet');
+  const placeStatic=()=>{const r=svg.getBoundingClientRect();if(!r.width)return;
+    const sc=Math.min(r.width/vb[2],r.height/vb[3]);const ox=0,oy=(r.height-vb[3]*sc)/2;
+    labels.forEach((el,i)=>{const [x,y]=anchors[i];el.style.transform='translate('+(ox+(x-vb[0])*sc+6)+'px,'+(oy+(y-vb[1])*sc-12)+'px)'});};
+  placeStatic(); addEventListener('resize',()=>{if(!live)placeStatic()});
+  // 정적 상태에서도 데이터 흐름 하이라이트
+  let hi=0,live=false;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cycle=()=>{labels.forEach((l,i)=>l.classList.toggle('on',i===hi));hi=(hi+1)%labels.length};
+  let staticTimer=reduce?null:setInterval(cycle,1400); if(reduce)labels[4].classList.add('on');
+
+  // --- 3D: 데스크톱 + 모션 허용 + WebGL일 때만, 첫 화면 이후 지연 로드 ---
+  const wants3D=innerWidth>=960&&!reduce&&(navigator.hardwareConcurrency||4)>=4&&!!document.createElement('canvas').getContext('webgl');
+  if(!wants3D)return;
+  const start=()=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=init3D;document.head.appendChild(s)};
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,600));
+  if(document.readyState==='complete')idle(start);else addEventListener('load',()=>idle(start));
+
+  function init3D(){
+    const T=window.THREE;if(!T)return;
+    const box=document.getElementById('visual');
+    const css=()=>{const s=getComputedStyle(document.documentElement);return k=>new T.Color(s.getPropertyValue(k).trim()||'#888')};
+    let col=css();
+    const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));box.insertBefore(renderer.domElement,labelsEl);
+    const scene=new T.Scene();const cam=new T.PerspectiveCamera(32,1,.1,100);
+    const target=new T.Vector3(-.6,3.2,0);
+    const mats={navy:new T.LineBasicMaterial({color:col('--navy')}),muted:new T.LineBasicMaterial({color:col('--muted'),transparent:true,opacity:.6}),
+      grid:new T.LineBasicMaterial({color:col('--line')}),green:new T.LineBasicMaterial({color:col('--green')})};
+    // 그리드
+    const gp=[];for(let g=-5;g<=5;g++){gp.push(g,0,-5,g,0,5,-5,0,g,5,0,g)}
+    const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(gp,3));scene.add(new T.LineSegments(gg,mats.grid));
+    // 층
+    const floors=[];
+    for(let i=0;i<FLOORS.length;i++){
+      const g=new T.Group();
+      const slabGeo=new T.BoxGeometry(W,.14,D);
+      const fill=new T.Mesh(slabGeo,new T.MeshBasicMaterial({color:i===4?col('--green-soft'):col('--surface'),transparent:true,opacity:.75}));
+      const edge=new T.LineSegments(new T.EdgesGeometry(slabGeo),mats.navy.clone());
+      g.add(fill,edge);
+      if(i>0){const cp=[];[[-W/2,-D/2],[W/2,-D/2],[W/2,D/2],[-W/2,D/2],[0,D/2],[W/2,0],[0,-D/2],[-W/2,0]].forEach(([x,z])=>cp.push(x,0,z,x,-GAP,z));
+        const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cp,3));g.add(new T.LineSegments(cg,mats.muted));}
+      g.userData={y:i*GAP,edge};g.position.y=i*GAP+3;g.visible=false;scene.add(g);floors.push(g);
+    }
+    // 크레인
+    const cr=[-3.2,0,2.6,-3.2,6.4,2.6,-3.2,6.4,3.9,-3.2,6.4,-1.4,-3.2,6.4,2.6,-3.2,7.1,2.6,-3.2,7.1,2.6,-3.2,6.4,-1.4,-3.2,7.1,2.6,-3.2,6.4,3.9];
+    const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cr,3));const crane=new T.LineSegments(cg,mats.navy);scene.add(crane);
+    const hookG=new T.BufferGeometry();hookG.setAttribute('position',new T.Float32BufferAttribute([-3.2,6.4,-.6,-3.2,4.9,-.6],3));const hook=new T.LineSegments(hookG,mats.green);scene.add(hook);
+    // 데이터 펄스
+    const pulse=new T.Mesh(new T.SphereGeometry(.09,16,12),new T.MeshBasicMaterial({color:col('--green')}));scene.add(pulse);
+    const trailG=new T.BufferGeometry();trailG.setAttribute('position',new T.Float32BufferAttribute([0,0,0,0,(FLOORS.length-1)*GAP,0],3));
+    scene.add(new T.LineSegments(trailG,new T.LineBasicMaterial({color:col('--green'),transparent:true,opacity:.35})));
+
+    let mx=0,my=0,tx=0,ty=0;box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+    box.addEventListener('pointerleave',()=>{tx=ty=0});
+    const resize=()=>{const r=box.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.setViewOffset(r.width,r.height,r.width*.16,0,r.width,r.height);cam.updateProjectionMatrix()};
+    resize();addEventListener('resize',resize);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(()=>{col=css();mats.navy.color=col('--navy');mats.grid.color=col('--line');mats.green.color=col('--green');
+      floors.forEach((f,i)=>{f.children[0].material.color=i===4?col('--green-soft'):col('--surface');f.userData.edge.material.color=col('--navy')})},50));
+
+    clearInterval(staticTimer);labels.forEach(l=>l.classList.remove('on'));
+    box.classList.add('live');
+    let visible=true;new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)loop()}).observe(box);
+    const t0=performance.now();const ease=t=>1-Math.pow(1-t,3);const v=new T.Vector3();
+    let raf=0;
+    function loop(){cancelAnimationFrame(raf);if(!visible||document.hidden)return;raf=requestAnimationFrame(frame)}
+    document.addEventListener('visibilitychange',loop);
+    function frame(now){
+      const t=(now-t0)/1000;
+      mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+      const ang=Math.PI/4+Math.sin(t*.15)*.25+mx*.5;
+      cam.position.set(Math.sin(ang)*17,8.5+my*-2,Math.cos(ang)*17);cam.lookAt(target);
+      // 조립 애니메이션
+      floors.forEach((f,i)=>{const k=Math.min(Math.max((t-.2-i*.35)/.9,0),1);f.visible=k>0;f.position.y=f.userData.y+(1-ease(k))*2.4;
+        f.children[0].material.opacity=.75*ease(k);});
+      const built=t>.2+FLOORS.length*.35+.9;
+      hook.position.y=built?0:-(1-Math.min(t/2.4,1))*1.2;
+      // 펄스: 1층→5층 반복
+      const pt=built?((t-2.9)%3.2)/3.2:0;const py=pt*(FLOORS.length-1)*GAP*1.05;
+      pulse.visible=built;pulse.position.set(0,Math.min(py,(FLOORS.length-1)*GAP),0);
+      const act=built?Math.min(Math.floor(py/GAP+.35),FLOORS.length-1):-1;
+      floors.forEach((f,i)=>{f.userData.edge.material.color.copy(i===act?mats.green.color:mats.navy.color)});
+      renderer.render(scene,cam);
+      // 라벨 위치
+      const r=box.getBoundingClientRect();
+      labels.forEach((el,i)=>{const f=floors[i];let bx=-1,by=0;[[W/2,D/2],[W/2,-D/2],[-W/2,D/2],[-W/2,-D/2]].forEach(([x,z])=>{v.set(x,f.position.y,z).project(cam);if(v.x>bx){bx=v.x;by=v.y}});
+        el.style.transform='translate('+((bx+1)/2*r.width+8)+'px,'+((1-by)/2*r.height-12)+'px)';
+        el.style.opacity=f.visible?Math.min(1,(t-.2-i*.35)/.9):0;el.classList.toggle('on',i===act)});
+      raf=requestAnimationFrame(frame);
+    }
+    loop();
+  }
+})();
+document.getElementById('copyAddr').addEventListener('click',e=>{const t='서울특별시 영등포구 당산로41길 11 당산SK V1센터 W동 1303호',b=e.currentTarget;
+  const done=()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='주소 복사',1500)};
+  try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('addr'));getSelection().removeAllRanges();getSelection().addRange(r)})}catch(_){}});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false});
+</script>
+
+</body></html>
