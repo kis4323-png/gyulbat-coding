@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배송장 자동만들기 · 엑셀 완성 (화면 시안)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>body{margin:0;background:#E9ECEA;display:flex;justify-content:center;min-height:100vh}a{color:#2F6B4F}a:hover{color:#1F4A36}
+.scr>div{max-width:100vw;height:auto!important;min-height:100vh}@media(min-width:440px){.scr>div{min-height:844px}}</style>
+</head><body><div class="scr">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F8F6; font-family: 'Noto Sans KR', sans-serif; color: #1B1F1D; display: flex; flex-direction: column; padding: 28px 20px 24px; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="home.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1F1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+<span style="font-size: 19px; font-weight: 700">엑셀 완성</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E1E5E2; border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="width: 64px; height: 64px; border-radius: 16px; background: #E5F4E4; display: flex; align-items: center; justify-content: center">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4"></path><path d="M9 12l2 2 4-4"></path></svg>
+</div>
+<span style="font-size: 18px; font-weight: 700; word-break: break-all; text-align: center">제주귤밭농장20261122.xls</span>
+<span style="font-size: 14px; color: #4A524E">5건 · 10칸 공통 양식</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E1E5E2; border-radius: 14px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #EEF0EE; font-size: 12px; font-weight: 700; padding: 8px 12px; gap: 6px">
+<span>받는분</span><span>받는분전화</span><span>배송주소</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 12px; padding: 8px 12px; gap: 6px; border-top: 1px solid #EEF0EE">
+<span>김하늘</span><span>010-1234-0001</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">세종 한누리대로 100</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 12px; padding: 8px 12px; gap: 6px; border-top: 1px solid #EEF0EE">
+<span>박바다</span><span>010-1234-0002</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">광주 광산구 무진대로 200</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 12px; padding: 8px 12px; gap: 6px; border-top: 1px solid #EEF0EE">
+<span>이온유</span><span>010-0000-0000</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">경북 구미시 고아읍 예시길 11</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 12px; padding: 8px 12px; gap: 6px; border-top: 1px solid #EEF0EE">
+<span>정하람</span><span>010-1234-0004</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">서울 서초구 반포대로 300</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 12px; padding: 8px 12px; gap: 6px; border-top: 1px solid #EEF0EE">
+<span>최한결</span><span>010-1234-0005</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">부산 금정구 중앙대로 400</span>
+</div>
+
+</div>
+<span style="font-size: 13px; color: #4A524E; line-height: 1.5">발송일 11/22, 보내는분 제주귤밭농장 · 010-1234-5678 · 예시로 1가 비어 있던 칸에 자동으로 들어갔어요.</span>
+<div style="flex: 1"></div>
+<button type="button" style="height: 56px; border-radius: 12px; border: none; background: #C2570A; color: #FFFFFF; font-size: 17px; font-weight: 700; font-family: inherit">파일 받기</button>
+<button type="button" style="height: 52px; border-radius: 12px; border: 1px solid #C9CFCB; background: #FFFFFF; color: #1B1F1D; font-size: 16px; font-weight: 500; font-family: inherit">카톡·문자로 보내기</button>
+</div>
+</div>
+<!-- 택배송장 앱 화면 시안 v0.1 (귤밭코딩). 이름·전화·주소는 모두 예시입니다. -->
+</body></html>

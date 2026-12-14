@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>귤밭코딩 | 농업인을 위한 AI 강의 · 웹 · 앱 제작</title>
+<meta name="description" content="제주 귤밭에서 시작한 AI 교실. 농업인을 위한 AI 강의, 농가·소상공인 웹사이트 제작, 농사와 판매에 바로 쓰는 앱 제작.">
+<meta property="og:title" content="귤밭코딩 | 농업인을 위한 AI 강의 · 웹 · 앱 제작">
+<meta property="og:description" content="코딩을 몰라도 괜찮아요. 제주 농부가 AI로 직접 만들고, 직접 가르칩니다.">
+<meta property="og:image" content="img/work/saetbyeol.jpg">
+<meta name="theme-color" content="#163D2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{
+  --field:#163D2B;      /* 귤밭 짙은 초록 */
+  --field-2:#1F5A3E;
+  --leaf:#3E8E5A;
+  --leaf-soft:#E3F1E7;
+  --gyul:#F2711C;       /* 감귤 주황 */
+  --gyul-soft:#FFE3CC;
+  --cream:#FBF8F1;
+  --stone:#2A2D30;      /* 현무암 */
+  --ink:#1A1D1B;
+  --ink-2:#4B524D;
+  --line:rgba(22,61,43,.12);
+  --r-lg:28px; --r-md:20px; --r-sm:12px;
+  --shadow:0 14px 34px -16px rgba(22,61,43,.35);
+  --display:'Black Han Sans','Pretendard Variable',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --body:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.65;word-break:keep-all;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--display);font-size:22px;color:var(--field);letter-spacing:-.01em}
+.logo .dot{width:30px;height:30px;border-radius:50%;background:var(--gyul);display:grid;place-items:center;color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
+.nav{margin-left:auto;display:flex;gap:4px}
+.nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:999px}
+.nav a:hover{background:var(--leaf-soft);color:var(--field)}
+.nav .cta{background:var(--field);color:#fff}
+.nav .cta:hover{background:var(--field-2);color:#fff}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+
+/* hero */
+.hero{background:var(--field);color:#F4F1E8;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:88px 0 96px}
+.prompt{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;color:#BFE3C9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:8px 14px;border-radius:999px}
+.prompt b{color:var(--gyul);font-weight:600}
+.caret{display:inline-block;width:8px;height:16px;background:#BFE3C9;animation:blink 1.1s steps(1) infinite;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(52px,8vw,96px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 10px;color:#fff}
+.hero h1 .g{color:var(--gyul)}
+.hero .tag{font-size:clamp(18px,2.2vw,22px);font-weight:700;color:#E7F3EA}
+.hero .lead{margin-top:18px;font-size:17px;color:#C9DACE;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gyul{background:var(--gyul);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn.dark{background:var(--field);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:34px;color:#fff;line-height:1.1}
+.stats span{font-size:14px;color:#A9C2B1}
+
+.stack{position:relative;height:440px}
+.shot{position:absolute;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2)}
+.shot .bar{height:22px;background:#EDEAE2;display:flex;align-items:center;gap:5px;padding:0 9px}
+.shot .bar i{width:7px;height:7px;border-radius:50%;background:#D3CEC2}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shot.s1{width:78%;right:0;top:0;transform:rotate(2deg)}
+.shot.s2{width:64%;left:0;top:150px;transform:rotate(-3deg)}
+.shot.s3{width:34%;right:6%;bottom:0;border-radius:22px;border:6px solid #111;transform:rotate(4deg)}
+.shot.s3 img{aspect-ratio:9/16}
+.sticker{position:absolute;left:4%;top:20px;background:var(--gyul);color:#fff;font-weight:800;font-size:14px;padding:10px 14px;border-radius:14px;transform:rotate(-6deg);box-shadow:var(--shadow);z-index:2}
+
+/* sections */
+.section{padding:96px 0}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--leaf);letter-spacing:.04em}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.4vw,48px);line-height:1.15;letter-spacing:-.01em;margin:8px 0 14px;color:var(--field)}
+.sub{color:var(--ink-2);font-size:17px;max-width:40em}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.svc a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 26px;transition:transform .25s,box-shadow .25s}
+.svc a:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc .ic{font-size:34px}
+.svc h3{font-size:22px;margin:14px 0 6px;color:var(--field)}
+.svc p{color:var(--ink-2);font-size:15.5px}
+.svc .more{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--gyul)}
+
+/* lectures */
+.lec{background:#fff;border-block:1px solid var(--line)}
+.courses{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.course{border:1px solid var(--line);border-radius:var(--r-md);padding:26px;background:var(--cream);position:relative}
+.course .no{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--gyul)}
+.course h3{font-size:21px;color:var(--field);margin:6px 0 4px}
+.course .who{font-size:14px;color:var(--leaf);font-weight:700}
+.course ul{list-style:none;margin-top:14px;display:grid;gap:6px}
+.course li{padding-left:22px;position:relative;font-size:15.5px;color:var(--ink-2)}
+.course li::before{content:"✓";position:absolute;left:0;color:var(--leaf);font-weight:800}
+.formats{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--leaf-soft);color:var(--field)}
+.partners{margin-top:44px;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start;padding:28px;border-radius:var(--r-md);background:var(--field);color:#E7F3EA}
+.partners h3{font-size:19px;color:#fff}
+.partners p{font-size:14px;color:#A9C2B1;margin-top:4px}
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.plist span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:8px 14px;border-radius:12px;font-weight:600;font-size:15px}
+.plist em{font-style:normal;font-size:12px;color:var(--gyul);margin-left:6px;font-weight:700}
+.reviews{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.review{border:1.5px dashed rgba(22,61,43,.25);border-radius:var(--r-md);padding:24px;color:var(--ink-2);font-size:15px}
+.review b{display:block;color:var(--field);margin-bottom:6px}
+
+/* works */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filters button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink-2)}
+.filters button[aria-pressed="true"]{background:var(--field);border-color:var(--field);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#EEE}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.04)}
+.card .badge{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:var(--field);font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:18px;color:var(--ink);line-height:1.35}
+.card p{font-size:15px;color:var(--ink-2);margin-top:6px;flex:1}
+.card .meta{margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--leaf);font-weight:600}
+
+/* apps */
+.apps{background:var(--leaf-soft)}
+.farm{margin-top:36px;background:#fff;border-radius:var(--r-lg);padding:32px;border:1px solid var(--line)}
+.farm-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.farm-head h3{font-size:24px;color:var(--field)}
+.farm-head p{color:var(--ink-2);font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.idea{border-radius:var(--r-md);padding:22px 20px;background:var(--cream);border:1px solid var(--line)}
+.idea .ic{font-size:30px}
+.idea h4{font-size:17px;margin:10px 0 4px;color:var(--field)}
+.idea p{font-size:14.5px;color:var(--ink-2)}
+.card .thumb.m{display:flex;justify-content:center;align-items:flex-start;padding-top:18px;background:linear-gradient(135deg,var(--c1,#3E8E5A),var(--c2,#9FD3AE))}
+.card .thumb.m img{width:44%;height:auto;aspect-ratio:390/780;border-radius:16px 16px 0 0;border:5px solid #15171a;border-bottom:0;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.card .thumb.e{display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.card .play{position:absolute;right:12px;bottom:12px;background:var(--field);color:#fff;font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:999px;opacity:.92}
+.more-note{margin-top:18px;font-size:14px;color:var(--ink-2)}
+/* live preview */
+.pv{position:fixed;inset:0;z-index:100;background:rgba(14,20,17,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column}
+.pv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;color:#fff}
+.pv-bar h3{font-size:17px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#DDE6E0;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--field)}
+.pv-bar a,.pv-close{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.pv-close{font-size:16px;padding:6px 12px}
+.pv-stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;padding:4px 18px 18px;overflow:hidden}
+.dev{position:relative;background:#fff;overflow:hidden;transform-origin:top center;flex:none}
+.dev iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+.dev.pc{border-radius:12px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.dev.pc::before{content:"";display:block;height:30px;background:#E9E6DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Ccircle cx='16' cy='15' r='5' fill='%23ccc6b8'/%3E%3Ccircle cx='32' cy='15' r='5' fill='%23ccc6b8'/%3E%3Ccircle cx='48' cy='15' r='5' fill='%23ccc6b8'/%3E%3C/svg%3E") no-repeat left center}
+.dev.pc iframe{height:calc(100% - 30px)}
+.dev.m{border:12px solid #111;border-radius:44px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.pv-tip{color:#A9C2B1;font-size:13px;text-align:center;padding:0 18px 12px}
+.apps .h-made{margin-top:52px;font-size:22px;color:var(--field)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px 20px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-weight:600;font-size:14px;color:var(--gyul)}
+.step h3{font-size:18px;color:var(--field);margin:8px 0 4px}
+.step p{font-size:14.5px;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--stone);color:#E9ECE8}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.contact .h2{color:#fff}
+.contact .sub{color:#B9C0BA}
+.direct{display:grid;gap:10px;margin-top:26px}
+.direct a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:16px 18px;border-radius:var(--r-sm)}
+.direct a:hover{background:rgba(255,255,255,.1)}
+form{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:30px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--ink-2)}
+input,select,textarea{width:100%;border:1px solid #D8DDD9;border-radius:12px;padding:13px 14px;font-size:16px;background:#FCFCFA}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--leaf);border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{justify-content:center;width:100%;font-size:17px}
+form small{color:#7A817C;font-size:13px}
+
+footer{background:#1E2022;color:#9BA39D;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer b{color:#E9ECE8}
+.sister{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#E9ECE8;border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:999px;font-weight:600}
+.sister:hover{border-color:var(--gyul);color:#fff}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.caret{animation:none}*{transition:none!important}}
+
+/* responsive */
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr;padding:64px 0 72px}
+  .stack{height:360px;max-width:560px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .ideas{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .contact .wrap{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;background:var(--cream);padding:10px 16px 16px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:12px 14px;font-size:16px}
+  .section{padding:68px 0}
+  .svc,.courses,.grid,.reviews{grid-template-columns:1fr}
+  .partners{grid-template-columns:1fr;padding:22px}
+  .steps{grid-template-columns:1fr 1fr}
+  .farm{padding:22px}
+  .stack{height:280px}
+  .shot.s2{top:96px}
+  .sticker{font-size:12px;top:6px}
+  .stats{gap:20px}
+  .stats b{font-size:28px}
+  .row2{grid-template-columns:1fr}
+  .pv-bar{padding:10px 12px}
+  .pv-stage{padding:0 0 8px}
+  .seg{display:none}
+  .pv-tip{display:none}
+  form{padding:22px}
+}
+@media (max-width:420px){
+  .ideas,.steps{grid-template-columns:1fr}
+  .hero h1{font-size:52px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dot">&lt;/&gt;</span><span data-brand>귤밭코딩</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">메뉴</button>
+    <nav class="nav" id="nav">
+      <a href="#lecture">AI 강의</a>
+      <a href="#web">웹사이트 제작</a>
+      <a href="#app">앱 제작</a>
+      <a href="#process">진행 과정</a>
+      <a class="cta" href="#contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="prompt"><b>$</b> 농사 + AI = 내 손안의 앱<span class="caret"></span></span>
+      <h1><span class="g">귤밭</span>코딩</h1>
+      <p class="tag" data-tagline>농업인을 위한 AI 강의 · 웹 · 앱 제작</p>
+      <p class="lead">제주 서귀포에서 귤 농사를 지으며, 농협과 농업기술센터에서 AI를 가르칩니다. 코딩을 배우지 않은 농부가 AI와 대화하며 만든 홈페이지와 앱으로, 농가와 동네 가게의 일을 덜어 드려요.</p>
+      <div class="btns">
+        <a class="btn gyul" href="#contact" data-type="AI 강의">강의 문의하기</a>
+        <a class="btn ghost" href="#contact" data-type="웹사이트 제작">제작 상담하기</a>
+      </div>
+      <div class="stats">
+        <div><b>7곳</b><span>정기 강의·협력 기관</span></div>
+        <div><b id="countWorks">23개</b><span>직접 만든 웹사이트·앱</span></div>
+        <div><b>0줄</b><span>배울 필요 없는 코딩</span></div>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="sticker">농부가 AI로 만들었어요 🍊</div>
+      <div class="shot s1"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/saetbyeol.jpg" alt=""></div>
+      <div class="shot s2"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/doremi.jpg" alt=""></div>
+      <div class="shot s3"><img src="img/work/planner-m.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap reveal">
+    <p class="eyebrow">// WHAT I DO</p>
+    <h2 class="h2">배우고, 만들고, 바로 씁니다</h2>
+    <p class="sub">강의에서 배운 AI로 내 농장 홈페이지를 만들고, 필요한 앱은 함께 만들어 드려요. 세 가지가 하나로 이어집니다.</p>
+    <div class="svc">
+      <a href="#lecture"><div class="ic">🎓</div><h3>AI 강의</h3><p>스마트폰만 있으면 시작할 수 있는 농업인 눈높이 AI 수업. 농협·기관 출강과 소규모 실습반.</p><span class="more">커리큘럼 보기 →</span></a>
+      <a href="#web"><div class="ic">🖥️</div><h3>웹사이트 제작</h3><p>농가 브랜드, 영농조합, 체험농장, 동네 가게까지. 휴대폰에서 먼저 보기 좋게 만듭니다.</p><span class="more">제작 사례 보기 →</span></a>
+      <a href="#app"><div class="ic">📱</div><h3>앱 제작</h3><p>주문 접수, 영농일지, 일손 관리처럼 농가에서 매일 하는 일을 휴대폰 앱으로 줄여 드려요.</p><span class="more">농업인용 앱 보기 →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section lec" id="lecture">
+  <div class="wrap reveal">
+    <p class="eyebrow">// AI LECTURE</p>
+    <h2 class="h2">농사 짓는 사람이 가르치는 AI</h2>
+    <p class="sub">어려운 용어 대신 내 밭, 내 귤, 내 고객 이야기로 배웁니다. 수업이 끝나면 바로 써먹을 결과물 하나씩 들고 가세요.</p>
+    <div class="courses">
+      <article class="course">
+        <span class="no">01</span><h3>스마트폰·AI 첫걸음</h3><p class="who">AI가 처음인 농업인 · 어르신</p>
+        <ul><li>챗GPT·Claude 가입하고 말로 질문하기</li><li>사진 찍어 병해충·잡초 물어보기</li><li>문자·안내문 AI로 다듬기</li></ul>
+      </article>
+      <article class="course">
+        <span class="no">02</span><h3>농사에 바로 쓰는 AI</h3><p class="who">영농 현장 실무</p>
+        <ul><li>음성으로 영농일지 쓰고 자동 정리</li><li>날씨 보고 방제·수확 일정 짜기</li><li>지원사업·보조금 서류 초안 만들기</li></ul>
+      </article>
+      <article class="course">
+        <span class="no">03</span><h3>농산물 판매 AI 마케팅</h3><p class="who">직거래·온라인 판매 농가</p>
+        <ul><li>상품 소개글·블로그·SNS 문구 만들기</li><li>휴대폰 사진으로 상세페이지 꾸미기</li><li>단골 고객 안내 문자·주문서 정리</li></ul>
+      </article>
+      <article class="course">
+        <span class="no">04</span><h3>AI로 내 농장 홈페이지·앱 만들기</h3><p class="who">한 단계 더 나아가고 싶은 분</p>
+        <ul><li>코딩 없이 대화로 홈페이지 만들기</li><li>주문 접수·체험 예약 페이지 만들기</li><li>링크 하나로 고객에게 공유하기</li></ul>
+      </article>
+    </div>
+    <div class="formats">
+      <span class="chip">⏱ 2시간 1회 특강</span><span class="chip">📅 4~8주 실습 과정</span><span class="chip">🏢 농협·기관 출강</span><span class="chip">👥 소규모 맞춤반</span>
+    </div>
+    <div class="partners">
+      <div><h3>함께한 기관</h3><p>정기 강의와 교육을 이어 오고 있어요.</p></div>
+      <div class="plist">
+        <span>성산농협<em>정기</em></span><span>대정농협<em>정기</em></span><span>표선농협<em>정기</em></span><span>위미농협<em>정기</em></span>
+        <span>제주특별자치도 농업기술원<em>기관</em></span><span>서귀포농업기술센터<em>기관</em></span><span>성산읍 노인대학<em>지역</em></span>
+      </div>
+    </div>
+    <!-- 수강 후기: 실제 후기를 받으면 아래 hidden 을 지우고 내용을 바꿔 넣으세요 -->
+    <div class="reviews" hidden>
+      <div class="review"><b>수강생 이름 · 기관</b>실제 후기 한두 문장</div>
+      <div class="review"><b>수강생 이름 · 기관</b>실제 후기 한두 문장</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="web">
+  <div class="wrap reveal">
+    <p class="eyebrow">// WEBSITE</p>
+    <h2 class="h2">웹사이트 제작 사례</h2>
+    <p class="sub">농가 브랜드부터 농업 단체, 동네 카페와 병원까지. 카드를 누르면 실제 사이트를 PC·휴대폰 화면으로 바로 둘러볼 수 있어요.</p>
+    <div class="filters" data-for="webGrid">
+      <button aria-pressed="true" data-f="all">전체</button>
+      <button aria-pressed="false" data-f="farm">농업·농가</button>
+      <button aria-pressed="false" data-f="med">병원</button>
+      <button aria-pressed="false" data-f="shop">가게·기업</button>
+    </div>
+    <div class="grid" id="webGrid"></div>
+  </div>
+</section>
+
+<section class="section apps" id="app">
+  <div class="wrap reveal">
+    <p class="eyebrow">// APP</p>
+    <h2 class="h2">농업인을 위한 앱 제작</h2>
+    <p class="sub">설치할 필요 없이 링크로 여는 휴대폰 앱이에요. 홈 화면에 추가하면 일반 앱처럼 쓸 수 있어요.</p>
+    <div class="farm">
+      <div class="farm-head">
+        <h3>🍊 농가에서 이런 앱을 만들어 드려요</h3>
+        <p>매일 손으로 하던 일을 휴대폰 한 화면으로.</p>
+      </div>
+      <div class="ideas">
+        <div class="idea"><div class="ic">📦</div><h4>농산물 주문 접수</h4><p>카톡으로 링크를 보내면 고객이 직접 주문. 발송 목록과 입금 확인이 자동으로 정리돼요.</p></div>
+        <div class="idea"><div class="ic">📒</div><h4>영농일지</h4><p>사진과 음성으로 기록하고 방제·비료 이력을 한눈에. 인증·보조금 서류에도 써요.</p></div>
+        <div class="idea"><div class="ic">👷</div><h4>일손 출근부</h4><p>수확철 작업자 출퇴근과 일당 계산, 연락처를 한곳에서 관리해요.</p></div>
+        <div class="idea"><div class="ic">💌</div><h4>단골 고객 관리</h4><p>직거래 고객 명단과 주문 내역, 명절 안내 문자까지 한 번에.</p></div>
+      </div>
+    </div>
+    <h3 class="h-made">직접 만들어 쓰는 앱</h3>
+    <p class="more-note">카드를 누르면 실제 앱을 휴대폰 화면 그대로 눌러 볼 수 있어요.</p>
+    <div class="filters" data-for="appGrid">
+      <button aria-pressed="true" data-f="all">전체</button>
+      <button aria-pressed="false" data-f="work">업무 도구</button>
+      <button aria-pressed="false" data-f="trip">여행 앱</button>
+      <button aria-pressed="false" data-f="life">생활 앱</button>
+    </div>
+    <div class="grid" id="appGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap reveal">
+    <p class="eyebrow">// PROCESS</p>
+    <h2 class="h2">이렇게 진행해요</h2>
+    <p class="sub">처음이셔도 괜찮아요. 무엇이 필요한지 함께 정리하는 것부터 시작합니다.</p>
+    <div class="steps">
+      <div class="step"><h3>무료 상담</h3><p>전화나 카톡으로 20분. 지금 하시는 일과 불편한 점을 들어요.</p></div>
+      <div class="step"><h3>기획 한 장</h3><p>꼭 필요한 기능만 한 장으로 정리해 보여 드려요.</p></div>
+      <div class="step"><h3>첫 화면 시안</h3><p>휴대폰에서 직접 눌러 볼 수 있는 시안을 먼저 드려요.</p></div>
+      <div class="step"><h3>제작·수정</h3><p>써 보시면서 말씀해 주시면 바로바로 고쳐요.</p></div>
+      <div class="step"><h3>오픈·사용법 교육</h3><p>주소를 열고, 직접 글과 사진을 바꾸는 법까지 알려 드려요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap reveal">
+    <div>
+      <p class="eyebrow" style="color:#8FD0A4">// CONTACT</p>
+      <h2 class="h2">무엇이든 편하게 물어보세요</h2>
+      <p class="sub">강의 일정, 홈페이지·앱 제작 견적 모두 상담은 무료예요. 남겨 주시면 빠르게 연락드릴게요.</p>
+      <div class="direct">
+        <a href="tel:010-5385-0809">📞 010-5385-0809</a>
+        <a href="mailto:kis4323@naver.com">✉️ kis4323@naver.com</a>
+      </div>
+    </div>
+    <form id="ask">
+      <div class="row2">
+        <label>이름 / 기관명<input id="fName" required autocomplete="name"></label>
+        <label>연락처<input id="fPhone" type="tel" required autocomplete="tel" placeholder="010-"></label>
+      </div>
+      <label>문의 종류
+        <select id="fType">
+          <option>AI 강의</option><option>웹사이트 제작</option><option>앱 제작</option><option>기타</option>
+        </select>
+      </label>
+      <label>내용<textarea id="fMsg" placeholder="예) 농협 조합원 30명 대상 AI 특강 / 귤 직거래 주문 받는 페이지가 필요해요"></textarea></label>
+      <button class="btn dark" type="submit">문의 보내기</button>
+      <small>보내기를 누르면 메일 앱이 열리고 내용이 채워져요.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="pv-bar">
+    <h3 id="pvTitle"></h3>
+    <div class="seg" role="group" aria-label="화면 크기">
+      <button data-v="pc" aria-pressed="true">🖥 PC</button><button data-v="m" aria-pressed="false">📱 휴대폰</button>
+    </div>
+    <a id="pvOpen" href="#" target="_blank" rel="noopener">새 창 ↗</a>
+    <button class="pv-close" id="pvClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="pv-stage" id="pvStage"><div class="dev" id="pvDev"><iframe id="pvFrame" title="미리보기" loading="lazy"></iframe></div></div>
+  <p class="pv-tip">화면 안에서 직접 눌러 보세요. 잘 안 보이면 ‘새 창’으로 열어 주세요.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b data-brand>귤밭코딩</b> · <span data-tagline>농업인을 위한 AI 강의 · 웹 · 앱 제작</span><br>제주 서귀포시 성산읍 · 제주소셜농부</div>
+    <a class="sister" href="https://kis4323-png.github.io/jejusns/">🍊 제주 맛집·여행·농산물은 제주소셜농부에서 →</a>
+  </div>
+</footer>
+
+<script>
+/* ===== 브랜드 설정: 이름을 바꾸려면 여기만 고치세요 ===== */
+const BRAND = { name:'귤밭코딩', tagline:'농업인을 위한 AI 강의 · 웹 · 앱 제작' };
+
+/* ===== 제작 사례: 새 작품은 한 줄씩 추가하면 카드가 생깁니다 =====
+   kind: 'web' 웹사이트 / 'app' 앱 ,  tag: 'farm' 농업·농가 / 'shop' 가게·사업자
+   shot: img/work/ 안의 화면 캡처 파일 */
+const BASE = 'https://kis4323-png.github.io/';
+const WORKS = [
+  /* 웹사이트 */
+  { kind:'web', tag:'farm', badge:'농가 브랜드', title:'김종우 명인 · 샛별한라봉농장', line:'대한민국 최고 농업기술 명인의 농장 이야기와 기술을 담은 브랜드 홈페이지.', url:BASE+'saetbyeol-farm/', shot:'saetbyeol.jpg', when:'2026.12' },
+  { kind:'web', tag:'farm', badge:'영농 교육기관', title:'도레미영농아카데미', line:'감귤 농업 교육기관의 과정 안내·수강 신청·교육 사진 갤러리.', url:BASE+'doremi-academy/', shot:'doremi.jpg', when:'2026.12' },
+  { kind:'web', tag:'farm', badge:'농업인 단체', title:'한국새농민중앙회', line:'전국 농업인 단체 누리집. 소식·수상자·회원 찾기·자료실까지 수십 개 페이지.', url:BASE+'saenongmin/', shot:'saenongmin.jpg', when:'2026.12' },
+  { kind:'web', tag:'shop', badge:'카페', title:'북촌 아라파파', line:'북촌포구 오션뷰 베이커리 카페. 메뉴와 분위기를 휴대폰에서 한눈에.', url:BASE+'arapapa-bukchon/', shot:'arapapa.jpg', when:'2026.12' },
+  { kind:'web', tag:'med', badge:'병원', title:'새아여성의원', line:'진료 시간·의료진·오시는 길을 어르신도 찾기 쉽게 정리한 동네 병원 홈페이지.', url:BASE+'saea-hospital-website/', shot:'saea.jpg', when:'2026.11' },
+  { kind:'web', tag:'med', badge:'치과', title:'운정퍼스트치과의원', line:'콘빔CT 정밀 진단, 야간진료, 비급여 진료비까지 쉽게 설명하는 치과 홈페이지.', url:BASE+'saea-hospital-website/firstdental/', shot:'firstdental.jpg', when:'2026.11' },
+  { kind:'web', tag:'med', badge:'내과', title:'이영우내과의원', line:'15년 한자리를 지킨 동네 내과. 만성질환·내시경·검진 안내.', url:BASE+'saea-hospital-website/leeyoung/', shot:'leeyoung.jpg', when:'2026.11' },
+  { kind:'web', tag:'med', badge:'통증의학과', title:'제일마취통증의학과의원', line:'증상별 치료 안내와 실제 후기, 진료 시간을 한 페이지에.', url:BASE+'saea-hospital-website/jeil/', shot:'jeil.jpg', when:'2026.11' },
+  { kind:'web', tag:'shop', badge:'1인 사업자', title:'장성호 LC 상담 페이지', line:'전화 한 번으로 이어지는 1인 보험 설계사 상담 랜딩 페이지.', url:BASE+'jangsungho-lc/', shot:'jangsungho.jpg', when:'2026.12' },
+  { kind:'web', tag:'shop', badge:'기업', title:'휴먼플러스 메인 시안', line:'건설 ERP 기업 리뉴얼 시안. 수주부터 경영까지 쌓이는 데이터를 3D 건물로 표현.', url:'works/humanplus/index.html', shot:'humanplus.jpg', when:'2026.12' },
+  { kind:'web', tag:'shop', badge:'기업', title:'에니텍시스 홈페이지 시안', line:'민원단말기 전문 기업의 회사 소개·사업 분야·고객지원 홈페이지 A·B안.', url:BASE+'anytek-site/', shot:'anytek.jpg', when:'2026.12' },
+  /* 앱  (m:true = 휴대폰 화면으로 보여 주기) */
+  { kind:'app', tag:'work', m:true, c1:'#C2570A', c2:'#F2A15C', badge:'농가 업무 앱 시안', title:'택배송장 자동만들기', line:'카톡 캡처·손글씨 주문서 사진을 올리면 택배 송장 엑셀이 완성돼요. 농산물 택배 발송 농가용.', url:'works/parcel-app/index.html', shot:'parcel-m.jpg', when:'2026.11' },
+  { kind:'app', tag:'work', badge:'업무 도구', title:'제주소셜농부 비서실', line:'강의·회의·발송·콘텐츠 일정을 한 화면에서 보는 나만의 업무 오피스.', url:BASE+'jejusns/office/', shot:'office.jpg', when:'2026.11' },
+  { kind:'app', tag:'work', badge:'세무 도우미', title:'종소세 신고 도우미', line:'수입·경비·공제를 입력하면 홈택스 순서대로 요약. 자료는 내 기기에만 저장돼요.', url:BASE+'jongso-helper/', shot:'jongso.jpg', when:'2026.12' },
+  { kind:'app', tag:'life', m:true, c1:'#F2711C', c2:'#FFB867', badge:'가족 앱', title:'우리 가족 여행 플래너', line:'날짜별 동선과 지도 핀, 준비물까지. 링크 하나로 가족과 공유해요.', url:BASE+'jeju-travel/planner/', shot:'planner-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'life', m:true, c1:'#C8342B', c2:'#E8B828', badge:'생활 앱', title:'한판 돌림판', line:'밥값·커피 내기용 돌림판. 홈 화면에 설치해서 앱처럼 써요.', url:BASE+'hanpan/', shot:'hanpan-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#1769B8', c2:'#62A8E8', badge:'여행 앱', title:'제주 출발 해외여행', line:'제주 직항 10개 도시의 일정·맛집·필수 회화.', url:BASE+'jeju-travel/', shot:'jejuair-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#D9432B', c2:'#FF8A6B', badge:'여행 앱', title:'중국 스마트 가이드', line:'도시별 일정, 동선 주소, 결제·택시 앱 사용법까지.', url:BASE+'china-travel/', shot:'china-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#B23A5B', c2:'#F08AA6', badge:'여행 앱', title:'일본 스마트 가이드', line:'일정·동선·맛집·회화를 휴대폰 한 화면에.', url:BASE+'japan-travel/', shot:'japan-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', badge:'지도 플래너', title:'제주 동쪽 2박 3일', line:'구좌·성산·표선, 아이와 함께하는 동쪽 코스를 지도 위에.', url:BASE+'jeju-travel/east-planner/', shot:'east.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', badge:'지도 플래너', title:'칭다오 2박 3일', line:'오전 도착·저녁 출발에 맞춘 알찬 동선 지도.', url:BASE+'china-travel/qingdao-planner/', shot:'qingdao.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#C2611B', c2:'#FFB27A', badge:'여행 가이드북', title:'옌타이 3박 4일', line:'해산물과 바다 산책, 스마트 여행 가이드북.', url:BASE+'jejuyen/'+encodeURIComponent('연태여행.html'), shot:'yantai-m.jpg', when:'2026.08' },
+  { kind:'app', tag:'trip', m:true, c1:'#7A4BC2', c2:'#B796EC', emoji:'🏯', badge:'여행 가이드북', title:'상하이·쑤저우 5박 6일', line:'전통과 현대를 잇는 모바일 가이드북.', url:BASE+'jejutra/', shot:'', when:'2026.08' },
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const thumb = w => {
+  const st = `style="--c1:${w.c1||'#3E8E5A'};--c2:${w.c2||'#9FD3AE'}"`;
+  if (!w.shot) return `<div class="thumb e" ${st}>${w.emoji||'📱'}`;
+  return `<div class="thumb${w.m?' m':''}" ${w.m?st:''}><img src="img/work/${esc(w.shot)}" alt="${esc(w.title)} 화면" loading="lazy">`;
+};
+const card = (w, i) => `<a class="card" data-i="${i}" data-tag="${w.tag||''}" href="${esc(w.url)}" target="_blank" rel="noopener">
+  ${thumb(w)}<span class="badge">${esc(w.badge)}</span><span class="play">▶ 미리보기</span></div>
+  <div class="body"><h3>${esc(w.title)}</h3><p>${esc(w.line)}</p><span class="meta">${w.when?'📅 '+esc(w.when)+' · ':''}화면 둘러보기 →</span></div></a>`;
+const render = (id, kind) => document.getElementById(id).innerHTML = WORKS.map((w,i) => w.kind===kind ? card(w,i) : '').join('');
+render('webGrid','web'); render('appGrid','app');
+document.getElementById('countWorks').textContent = WORKS.length + '개';
+
+document.querySelectorAll('[data-brand]').forEach(el => el.textContent = BRAND.name);
+document.querySelectorAll('[data-tagline]').forEach(el => el.textContent = BRAND.tagline);
+document.title = `${BRAND.name} | ${BRAND.tagline}`;
+
+document.querySelectorAll('.filters').forEach(f => f.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  f.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  document.querySelectorAll('#'+f.dataset.for+' .card').forEach(c => c.hidden = b.dataset.f!=='all' && c.dataset.tag!==b.dataset.f);
+}));
+
+const menuBtn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => { document.getElementById('fType').value = a.dataset.type; }));
+
+document.getElementById('ask').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const subject = encodeURIComponent(`[${BRAND.name}] ${v('fType')} 문의 - ${v('fName')}`);
+  const body = encodeURIComponent(`이름/기관명: ${v('fName')}\n연락처: ${v('fPhone')}\n문의 종류: ${v('fType')}\n\n내용:\n${v('fMsg')}`);
+  location.href = `mailto:kis4323@naver.com?subject=${subject}&body=${body}`;
+});
+
+/* ===== 라이브 미리보기 ===== */
+const pv = document.getElementById('pv'), dev = document.getElementById('pvDev'), frame = document.getElementById('pvFrame'), stage = document.getElementById('pvStage');
+let view = 'pc', lastFocus = null;
+function fit(){
+  const small = innerWidth < 760;
+  const v = small ? 'm' : view;
+  const sw = stage.clientWidth - (small ? 0 : 36), sh = stage.clientHeight - (small ? 8 : 18);
+  let w, h;
+  if (v === 'pc') { w = 1280; h = Math.round(1280 * Math.max(.5, sh / sw)); }
+  else if (small) { w = sw; h = sh; }
+  else { w = 414; h = 844; }
+  const k = small ? 1 : Math.min(1, sw / w, sh / h);
+  dev.className = 'dev ' + (small ? '' : v);
+  dev.style.width = w + 'px'; dev.style.height = h + 'px';
+  dev.style.transform = k < 1 ? `scale(${k})` : '';
+  dev.style.marginBottom = k < 1 ? `${-(1-k)*h}px` : '';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
+}
+function openPv(w){
+  lastFocus = document.activeElement;
+  view = w.m ? 'm' : 'pc';
+  document.getElementById('pvTitle').textContent = w.title;
+  document.getElementById('pvOpen').href = w.url;
+  frame.src = w.url;
+  pv.hidden = false; document.body.style.overflow = 'hidden';
+  fit(); document.getElementById('pvClose').focus();
+}
+function closePv(){ pv.hidden = true; frame.src = 'about:blank'; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+document.addEventListener('click', e => {
+  const c = e.target.closest('.card[data-i]');
+  if (!c || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); openPv(WORKS[+c.dataset.i]);
+});
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; fit(); }));
+document.getElementById('pvClose').addEventListener('click', closePv);
+pv.addEventListener('click', e => { if (e.target === pv || e.target === stage) closePv(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !pv.hidden) closePv(); });
+addEventListener('resize', () => { if (!pv.hidden) fit(); });
+
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold:.08 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

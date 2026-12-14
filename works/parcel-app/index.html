@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배송장 자동만들기 · 처음 로그인 (화면 시안)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>body{margin:0;background:#E9ECEA;display:flex;justify-content:center;min-height:100vh}a{color:#2F6B4F}a:hover{color:#1F4A36}
+.scr>div{max-width:100vw;height:auto!important;min-height:100vh}@media(min-width:440px){.scr>div{min-height:844px}}</style>
+</head><body><div class="scr">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F8F6; font-family: 'Noto Sans KR', sans-serif; color: #1B1F1D; display: flex; flex-direction: column; padding: 48px 24px 32px; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="width: 56px; height: 56px; border-radius: 16px; background: #C2570A; display: flex; align-items: center; justify-content: center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5"></path><path d="M12 13v8"></path></svg>
+</div>
+<h1 style="margin: 8px 0 0; font-size: 26px; font-weight: 700">택배송장 자동만들기</h1>
+<p style="margin: 0; font-size: 15px; color: #4A524E; line-height: 1.5">처음 한 번만 입력하면 다음부터는 사진만 올리면 돼요.</p>
+</div>
+<form style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ph" style="font-size: 14px; font-weight: 500">휴대폰 번호</label>
+<div style="display: flex; gap: 8px">
+<input id="ph" type="tel" value="010-1234-5678" style="flex: 1; min-width: 0; height: 48px; border: 1px solid #C9CFCB; border-radius: 10px; padding: 0 12px; font-size: 16px; font-family: inherit; background: #FFFFFF">
+<button type="button" style="height: 48px; padding: 0 14px; border: 1px solid #2F6B4F; color: #2F6B4F; background: #FFFFFF; border-radius: 10px; font-size: 15px; font-family: inherit; font-weight: 500">인증받기</button>
+</div>
+<span style="font-size: 13px; color: #2F6B4F">인증 완료 · 이 번호가 보내는분 전화로 들어가요</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="nm" style="font-size: 14px; font-weight: 500">영업점명 또는 농장이름</label>
+<input id="nm" type="text" value="제주귤밭농장" style="height: 48px; border: 1px solid #C9CFCB; border-radius: 10px; padding: 0 12px; font-size: 16px; font-family: inherit; background: #FFFFFF">
+<span style="font-size: 13px; color: #4A524E">파일 이름이 됩니다: 제주귤밭농장20261122.xls</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ad" style="font-size: 14px; font-weight: 500">영업점 주소 또는 농장 주소</label>
+<input id="ad" type="text" value="제주 서귀포시 성산읍 예시로 1" style="height: 48px; border: 1px solid #C9CFCB; border-radius: 10px; padding: 0 12px; font-size: 16px; font-family: inherit; background: #FFFFFF">
+<span style="font-size: 13px; color: #4A524E">캡처에 보내는분이 없을 때 자동으로 들어가요</span>
+</div>
+</form>
+<div style="flex: 1"></div>
+<a href="confirm.html" style="height: 56px; border-radius: 12px; background: #C2570A; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>사진 찍고 시작하기</a>
+</div>
+</div>
+<!-- 택배송장 앱 화면 시안 v0.1 (귤밭코딩). 이름·전화·주소는 모두 예시입니다. -->
+</body></html>
