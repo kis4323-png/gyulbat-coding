@@ -154,8 +154,28 @@ button,input,select,textarea{font:inherit;color:inherit}
 .idea .ic{font-size:30px}
 .idea h4{font-size:17px;margin:10px 0 4px;color:var(--field)}
 .idea p{font-size:14.5px;color:var(--ink-2)}
-#appGrid{grid-template-columns:repeat(4,1fr);gap:18px}
-#appGrid .card h3{font-size:17px}
+.card .thumb.m{display:flex;justify-content:center;align-items:flex-start;padding-top:18px;background:linear-gradient(135deg,var(--c1,#3E8E5A),var(--c2,#9FD3AE))}
+.card .thumb.m img{width:44%;height:auto;aspect-ratio:390/780;border-radius:16px 16px 0 0;border:5px solid #15171a;border-bottom:0;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.card .thumb.e{display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.card .play{position:absolute;right:12px;bottom:12px;background:var(--field);color:#fff;font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:999px;opacity:.92}
+.more-note{margin-top:18px;font-size:14px;color:var(--ink-2)}
+/* live preview */
+.pv{position:fixed;inset:0;z-index:100;background:rgba(14,20,17,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column}
+.pv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;color:#fff}
+.pv-bar h3{font-size:17px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#DDE6E0;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--field)}
+.pv-bar a,.pv-close{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.pv-close{font-size:16px;padding:6px 12px}
+.pv-stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;padding:4px 18px 18px;overflow:hidden}
+.dev{position:relative;background:#fff;overflow:hidden;transform-origin:top center;flex:none}
+.dev iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+.dev.pc{border-radius:12px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.dev.pc::before{content:"";display:block;height:30px;background:#E9E6DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Ccircle cx='16' cy='15' r='5' fill='%23ccc6b8'/%3E%3Ccircle cx='32' cy='15' r='5' fill='%23ccc6b8'/%3E%3Ccircle cx='48' cy='15' r='5' fill='%23ccc6b8'/%3E%3C/svg%3E") no-repeat left center}
+.dev.pc iframe{height:calc(100% - 30px)}
+.dev.m{border:12px solid #111;border-radius:44px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.pv-tip{color:#A9C2B1;font-size:13px;text-align:center;padding:0 18px 12px}
 .apps .h-made{margin-top:52px;font-size:22px;color:var(--field)}
 
 /* process */
@@ -196,7 +216,7 @@ footer b{color:#E9ECE8}
 @media (max-width:1000px){
   .hero .wrap{grid-template-columns:1fr;padding:64px 0 72px}
   .stack{height:360px;max-width:560px}
-  .grid,#appGrid{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
   .ideas{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
   .contact .wrap{grid-template-columns:1fr}
@@ -207,7 +227,7 @@ footer b{color:#E9ECE8}
   .nav.open{display:flex}
   .nav a{padding:12px 14px;font-size:16px}
   .section{padding:68px 0}
-  .svc,.courses,.grid,#appGrid,.reviews{grid-template-columns:1fr}
+  .svc,.courses,.grid,.reviews{grid-template-columns:1fr}
   .partners{grid-template-columns:1fr;padding:22px}
   .steps{grid-template-columns:1fr 1fr}
   .farm{padding:22px}
@@ -217,6 +237,10 @@ footer b{color:#E9ECE8}
   .stats{gap:20px}
   .stats b{font-size:28px}
   .row2{grid-template-columns:1fr}
+  .pv-bar{padding:10px 12px}
+  .pv-stage{padding:0 0 8px}
+  .seg{display:none}
+  .pv-tip{display:none}
   form{padding:22px}
 }
 @media (max-width:420px){
@@ -255,7 +279,7 @@ footer b{color:#E9ECE8}
       </div>
       <div class="stats">
         <div><b>7곳</b><span>정기 강의·협력 기관</span></div>
-        <div><b id="countWorks">10개</b><span>직접 만든 웹사이트·앱</span></div>
+        <div><b id="countWorks">21개</b><span>직접 만든 웹사이트·앱</span></div>
         <div><b>0줄</b><span>배울 필요 없는 코딩</span></div>
       </div>
     </div>
@@ -326,11 +350,12 @@ footer b{color:#E9ECE8}
   <div class="wrap reveal">
     <p class="eyebrow">// WEBSITE</p>
     <h2 class="h2">웹사이트 제작 사례</h2>
-    <p class="sub">농가 브랜드부터 농업 단체, 동네 카페와 병원까지. 카드를 누르면 실제 사이트가 열려요.</p>
+    <p class="sub">농가 브랜드부터 농업 단체, 동네 카페와 병원까지. 카드를 누르면 실제 사이트를 PC·휴대폰 화면으로 바로 둘러볼 수 있어요.</p>
     <div class="filters" data-for="webGrid">
       <button aria-pressed="true" data-f="all">전체</button>
       <button aria-pressed="false" data-f="farm">농업·농가</button>
-      <button aria-pressed="false" data-f="shop">가게·사업자</button>
+      <button aria-pressed="false" data-f="med">병원</button>
+      <button aria-pressed="false" data-f="shop">가게·기업</button>
     </div>
     <div class="grid" id="webGrid"></div>
   </div>
@@ -354,6 +379,13 @@ footer b{color:#E9ECE8}
       </div>
     </div>
     <h3 class="h-made">직접 만들어 쓰는 앱</h3>
+    <p class="more-note">카드를 누르면 실제 앱을 휴대폰 화면 그대로 눌러 볼 수 있어요.</p>
+    <div class="filters" data-for="appGrid">
+      <button aria-pressed="true" data-f="all">전체</button>
+      <button aria-pressed="false" data-f="work">업무 도구</button>
+      <button aria-pressed="false" data-f="trip">여행 앱</button>
+      <button aria-pressed="false" data-f="life">생활 앱</button>
+    </div>
     <div class="grid" id="appGrid"></div>
   </div>
 </section>
@@ -402,6 +434,19 @@ footer b{color:#E9ECE8}
 </section>
 </main>
 
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="pv-bar">
+    <h3 id="pvTitle"></h3>
+    <div class="seg" role="group" aria-label="화면 크기">
+      <button data-v="pc" aria-pressed="true">🖥 PC</button><button data-v="m" aria-pressed="false">📱 휴대폰</button>
+    </div>
+    <a id="pvOpen" href="#" target="_blank" rel="noopener">새 창 ↗</a>
+    <button class="pv-close" id="pvClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="pv-stage" id="pvStage"><div class="dev" id="pvDev"><iframe id="pvFrame" title="미리보기" loading="lazy"></iframe></div></div>
+  <p class="pv-tip">화면 안에서 직접 눌러 보세요. 잘 안 보이면 ‘새 창’으로 열어 주세요.</p>
+</div>
+
 <footer>
   <div class="wrap">
     <div><b data-brand>귤밭코딩</b> · <span data-tagline>농업인을 위한 AI 강의 · 웹 · 앱 제작</span><br>제주 서귀포시 성산읍 · 제주소셜농부</div>
@@ -418,24 +463,42 @@ const BRAND = { name:'귤밭코딩', tagline:'농업인을 위한 AI 강의 · �
    shot: img/work/ 안의 화면 캡처 파일 */
 const BASE = 'https://kis4323-png.github.io/';
 const WORKS = [
+  /* 웹사이트 */
   { kind:'web', tag:'farm', badge:'농가 브랜드', title:'김종우 명인 · 샛별한라봉농장', line:'대한민국 최고 농업기술 명인의 농장 이야기와 기술을 담은 브랜드 홈페이지.', url:BASE+'saetbyeol-farm/', shot:'saetbyeol.jpg', when:'2026.12' },
   { kind:'web', tag:'farm', badge:'영농 교육기관', title:'도레미영농아카데미', line:'감귤 농업 교육기관의 과정 안내·수강 신청·교육 사진 갤러리.', url:BASE+'doremi-academy/', shot:'doremi.jpg', when:'2026.12' },
   { kind:'web', tag:'farm', badge:'농업인 단체', title:'한국새농민중앙회', line:'전국 농업인 단체 누리집. 소식·수상자·회원 찾기·자료실까지 수십 개 페이지.', url:BASE+'saenongmin/', shot:'saenongmin.jpg', when:'2026.12' },
   { kind:'web', tag:'shop', badge:'카페', title:'북촌 아라파파', line:'북촌포구 오션뷰 베이커리 카페. 메뉴와 분위기를 휴대폰에서 한눈에.', url:BASE+'arapapa-bukchon/', shot:'arapapa.jpg', when:'2026.12' },
-  { kind:'web', tag:'shop', badge:'병원', title:'새아여성의원', line:'진료 시간·의료진·오시는 길을 어르신도 찾기 쉽게 정리한 동네 병원 홈페이지.', url:BASE+'saea-hospital-website/', shot:'saea.jpg', when:'2026.11' },
+  { kind:'web', tag:'med', badge:'병원', title:'새아여성의원', line:'진료 시간·의료진·오시는 길을 어르신도 찾기 쉽게 정리한 동네 병원 홈페이지.', url:BASE+'saea-hospital-website/', shot:'saea.jpg', when:'2026.11' },
+  { kind:'web', tag:'med', badge:'치과', title:'운정퍼스트치과의원', line:'콘빔CT 정밀 진단, 야간진료, 비급여 진료비까지 쉽게 설명하는 치과 홈페이지.', url:BASE+'saea-hospital-website/firstdental/', shot:'firstdental.jpg', when:'2026.11' },
+  { kind:'web', tag:'med', badge:'내과', title:'이영우내과의원', line:'15년 한자리를 지킨 동네 내과. 만성질환·내시경·검진 안내.', url:BASE+'saea-hospital-website/leeyoung/', shot:'leeyoung.jpg', when:'2026.11' },
+  { kind:'web', tag:'med', badge:'통증의학과', title:'제일마취통증의학과의원', line:'증상별 치료 안내와 실제 후기, 진료 시간을 한 페이지에.', url:BASE+'saea-hospital-website/jeil/', shot:'jeil.jpg', when:'2026.11' },
   { kind:'web', tag:'shop', badge:'1인 사업자', title:'장성호 LC 상담 페이지', line:'전화 한 번으로 이어지는 1인 보험 설계사 상담 랜딩 페이지.', url:BASE+'jangsungho-lc/', shot:'jangsungho.jpg', when:'2026.12' },
-  { kind:'app', badge:'업무 도구', title:'제주소셜농부 비서실', line:'강의·회의·발송·콘텐츠 일정을 한 화면에서 보는 나만의 업무 오피스.', url:BASE+'jejusns/office/', shot:'office.jpg', when:'2026.11' },
-  { kind:'app', badge:'세무 도우미', title:'종소세 신고 도우미', line:'수입·경비·공제를 입력하면 홈택스 순서대로 요약. 자료는 내 기기에만 저장돼요.', url:BASE+'jongso-helper/', shot:'jongso.jpg', when:'2026.12' },
-  { kind:'app', badge:'생활 앱', title:'우리 가족 여행 플래너', line:'날짜별 동선과 지도 핀, 준비물까지. 링크 하나로 가족과 공유해요.', url:BASE+'jeju-travel/planner/', shot:'planner.jpg', when:'2026.12' },
-  { kind:'app', badge:'생활 앱', title:'한판 돌림판', line:'밥값·커피 내기용 돌림판. 홈 화면에 설치해서 앱처럼 써요.', url:BASE+'hanpan/', shot:'hanpan.jpg', when:'2026.12' },
+  { kind:'web', tag:'shop', badge:'기업', title:'에니텍시스 홈페이지 시안', line:'민원단말기 전문 기업의 회사 소개·사업 분야·고객지원 홈페이지 A·B안.', url:BASE+'anytek-site/', shot:'anytek.jpg', when:'2026.12' },
+  /* 앱  (m:true = 휴대폰 화면으로 보여 주기) */
+  { kind:'app', tag:'work', badge:'업무 도구', title:'제주소셜농부 비서실', line:'강의·회의·발송·콘텐츠 일정을 한 화면에서 보는 나만의 업무 오피스.', url:BASE+'jejusns/office/', shot:'office.jpg', when:'2026.11' },
+  { kind:'app', tag:'work', badge:'세무 도우미', title:'종소세 신고 도우미', line:'수입·경비·공제를 입력하면 홈택스 순서대로 요약. 자료는 내 기기에만 저장돼요.', url:BASE+'jongso-helper/', shot:'jongso.jpg', when:'2026.12' },
+  { kind:'app', tag:'life', m:true, c1:'#F2711C', c2:'#FFB867', badge:'가족 앱', title:'우리 가족 여행 플래너', line:'날짜별 동선과 지도 핀, 준비물까지. 링크 하나로 가족과 공유해요.', url:BASE+'jeju-travel/planner/', shot:'planner-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'life', m:true, c1:'#C8342B', c2:'#E8B828', badge:'생활 앱', title:'한판 돌림판', line:'밥값·커피 내기용 돌림판. 홈 화면에 설치해서 앱처럼 써요.', url:BASE+'hanpan/', shot:'hanpan-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#1769B8', c2:'#62A8E8', badge:'여행 앱', title:'제주 출발 해외여행', line:'제주 직항 10개 도시의 일정·맛집·필수 회화.', url:BASE+'jeju-travel/', shot:'jejuair-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#D9432B', c2:'#FF8A6B', badge:'여행 앱', title:'중국 스마트 가이드', line:'도시별 일정, 동선 주소, 결제·택시 앱 사용법까지.', url:BASE+'china-travel/', shot:'china-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#B23A5B', c2:'#F08AA6', badge:'여행 앱', title:'일본 스마트 가이드', line:'일정·동선·맛집·회화를 휴대폰 한 화면에.', url:BASE+'japan-travel/', shot:'japan-m.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', badge:'지도 플래너', title:'제주 동쪽 2박 3일', line:'구좌·성산·표선, 아이와 함께하는 동쪽 코스를 지도 위에.', url:BASE+'jeju-travel/east-planner/', shot:'east.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', badge:'지도 플래너', title:'칭다오 2박 3일', line:'오전 도착·저녁 출발에 맞춘 알찬 동선 지도.', url:BASE+'china-travel/qingdao-planner/', shot:'qingdao.jpg', when:'2026.12' },
+  { kind:'app', tag:'trip', m:true, c1:'#C2611B', c2:'#FFB27A', badge:'여행 가이드북', title:'옌타이 3박 4일', line:'해산물과 바다 산책, 스마트 여행 가이드북.', url:BASE+'jejuyen/'+encodeURIComponent('연태여행.html'), shot:'yantai-m.jpg', when:'2026.08' },
+  { kind:'app', tag:'trip', m:true, c1:'#7A4BC2', c2:'#B796EC', emoji:'🏯', badge:'여행 가이드북', title:'상하이·쑤저우 5박 6일', line:'전통과 현대를 잇는 모바일 가이드북.', url:BASE+'jejutra/', shot:'', when:'2026.08' },
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const card = w => `<a class="card" data-tag="${w.tag||''}" href="${esc(w.url)}" target="_blank" rel="noopener">
-  <div class="thumb"><img src="img/work/${esc(w.shot)}" alt="${esc(w.title)} 화면" loading="lazy"><span class="badge">${esc(w.badge)}</span></div>
-  <div class="body"><h3>${esc(w.title)}</h3><p>${esc(w.line)}</p><span class="meta">${w.when?'📅 '+esc(w.when)+' · ':''}열어 보기 ↗</span></div></a>`;
-document.getElementById('webGrid').innerHTML = WORKS.filter(w => w.kind==='web').map(card).join('');
-document.getElementById('appGrid').innerHTML = WORKS.filter(w => w.kind==='app').map(card).join('');
+const thumb = w => {
+  const st = `style="--c1:${w.c1||'#3E8E5A'};--c2:${w.c2||'#9FD3AE'}"`;
+  if (!w.shot) return `<div class="thumb e" ${st}>${w.emoji||'📱'}`;
+  return `<div class="thumb${w.m?' m':''}" ${w.m?st:''}><img src="img/work/${esc(w.shot)}" alt="${esc(w.title)} 화면" loading="lazy">`;
+};
+const card = (w, i) => `<a class="card" data-i="${i}" data-tag="${w.tag||''}" href="${esc(w.url)}" target="_blank" rel="noopener">
+  ${thumb(w)}<span class="badge">${esc(w.badge)}</span><span class="play">▶ 미리보기</span></div>
+  <div class="body"><h3>${esc(w.title)}</h3><p>${esc(w.line)}</p><span class="meta">${w.when?'📅 '+esc(w.when)+' · ':''}화면 둘러보기 →</span></div></a>`;
+const render = (id, kind) => document.getElementById(id).innerHTML = WORKS.map((w,i) => w.kind===kind ? card(w,i) : '').join('');
+render('webGrid','web'); render('appGrid','app');
 document.getElementById('countWorks').textContent = WORKS.length + '개';
 
 document.querySelectorAll('[data-brand]').forEach(el => el.textContent = BRAND.name);
@@ -461,6 +524,45 @@ document.getElementById('ask').addEventListener('submit', e => {
   const body = encodeURIComponent(`이름/기관명: ${v('fName')}\n연락처: ${v('fPhone')}\n문의 종류: ${v('fType')}\n\n내용:\n${v('fMsg')}`);
   location.href = `mailto:kis4323@naver.com?subject=${subject}&body=${body}`;
 });
+
+/* ===== 라이브 미리보기 ===== */
+const pv = document.getElementById('pv'), dev = document.getElementById('pvDev'), frame = document.getElementById('pvFrame'), stage = document.getElementById('pvStage');
+let view = 'pc', lastFocus = null;
+function fit(){
+  const small = innerWidth < 760;
+  const v = small ? 'm' : view;
+  const sw = stage.clientWidth - (small ? 0 : 36), sh = stage.clientHeight - (small ? 8 : 18);
+  let w, h;
+  if (v === 'pc') { w = 1280; h = Math.round(1280 * Math.max(.5, sh / sw)); }
+  else if (small) { w = sw; h = sh; }
+  else { w = 414; h = 844; }
+  const k = small ? 1 : Math.min(1, sw / w, sh / h);
+  dev.className = 'dev ' + (small ? '' : v);
+  dev.style.width = w + 'px'; dev.style.height = h + 'px';
+  dev.style.transform = k < 1 ? `scale(${k})` : '';
+  dev.style.marginBottom = k < 1 ? `${-(1-k)*h}px` : '';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
+}
+function openPv(w){
+  lastFocus = document.activeElement;
+  view = w.m ? 'm' : 'pc';
+  document.getElementById('pvTitle').textContent = w.title;
+  document.getElementById('pvOpen').href = w.url;
+  frame.src = w.url;
+  pv.hidden = false; document.body.style.overflow = 'hidden';
+  fit(); document.getElementById('pvClose').focus();
+}
+function closePv(){ pv.hidden = true; frame.src = 'about:blank'; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+document.addEventListener('click', e => {
+  const c = e.target.closest('.card[data-i]');
+  if (!c || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); openPv(WORKS[+c.dataset.i]);
+});
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; fit(); }));
+document.getElementById('pvClose').addEventListener('click', closePv);
+pv.addEventListener('click', e => { if (e.target === pv || e.target === stage) closePv(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !pv.hidden) closePv(); });
+addEventListener('resize', () => { if (!pv.hidden) fit(); });
 
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold:.08 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
