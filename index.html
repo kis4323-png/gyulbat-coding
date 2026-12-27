@@ -180,7 +180,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dev.pc iframe{height:calc(100% - 30px)}
 .dev.m{border:12px solid #111;border-radius:44px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
 .pv-tip{color:#A9C2B1;font-size:13px;text-align:center;padding:0 18px 12px}
-.apps .h-made{margin-top:52px;font-size:22px;color:var(--field)}
+#eduList{margin-top:18px}
+#eduList .bcard{border:1px solid var(--line)}
+.h-made{margin-top:52px;font-size:22px;color:var(--field)}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;counter-reset:s}
@@ -389,6 +391,9 @@ footer b{color:#E9ECE8}
     <div class="formats">
       <span class="chip">⏱ 2시간 1회 특강</span><span class="chip">📅 4~8주 실습 과정</span><span class="chip">🏢 농협·기관 출강</span><span class="chip">👥 소규모 맞춤반</span>
     </div>
+    <h3 class="h-made">직접 만든 실습 교재</h3>
+    <p class="more-note">카드를 누르면 교재를 한 장씩 넘겨 보고 PPT로 받을 수 있어요.</p>
+    <div id="eduList"></div>
     <div class="partners">
       <div><h3>함께한 기관</h3><p>정기 강의와 교육을 이어 오고 있어요.</p></div>
       <div class="plist">
@@ -537,7 +542,7 @@ footer b{color:#E9ECE8}
 const BRAND = { name:'귤밭코딩', tagline:'농업인을 위한 AI 강의 · 웹 · 앱 제작' };
 
 /* ===== 제작 사례: 새 작품은 한 줄씩 추가하면 카드가 생깁니다 =====
-   kind: 'web' 웹사이트 / 'app' 앱 ,  tag: 'farm' 농업·농가 / 'shop' 가게·사업자
+   kind: 'web' 웹사이트 / 'app' 앱 / 'edu' 강의 교재(head 는 카드의 큰 제목) ,  tag: 'farm' 농업·농가 / 'shop' 가게·사업자
    shot: img/work/ 안의 화면 캡처 파일 */
 const BASE = 'https://kis4323-png.github.io/';
 const WORKS = [
@@ -553,6 +558,8 @@ const WORKS = [
   { kind:'web', tag:'shop', badge:'1인 사업자', title:'장성호 LC 상담 페이지', line:'전화 한 번으로 이어지는 1인 보험 설계사 상담 랜딩 페이지.', url:BASE+'jangsungho-lc/', shot:'jangsungho.jpg', when:'2026.12' },
   { kind:'web', tag:'shop', badge:'기업', title:'휴먼플러스 메인 시안', line:'건설 ERP 기업 리뉴얼 시안. 수주부터 경영까지 쌓이는 데이터를 3D 건물로 표현.', url:'works/humanplus/index.html', shot:'humanplus.jpg', when:'2026.12' },
   { kind:'web', tag:'shop', badge:'기업', title:'에니텍시스 홈페이지 시안', line:'민원단말기 전문 기업의 회사 소개·사업 분야·고객지원 홈페이지 A·B안.', url:BASE+'anytek-site/', shot:'anytek.jpg', when:'2026.12' },
+  /* 강의 교재 (강의 칸에 보여요) */
+  { kind:'edu', badge:'실습 교재', title:'택배송장 앱 따라하기 실습', head:'주문 사진 한 장으로 송장 엑셀 만들기', line:'앱 깔기부터 사진 읽기, 엑셀 받기, 구글 시트 연결까지 여섯 가지를 차례로 따라 하는 90분 교재예요. 모두 32장이에요.', url:'works/parcel-lesson/index.html', shot:'parcel-lesson.jpg', when:'2026.12' },
   /* 앱  (m:true = 휴대폰 화면으로 보여 주기) */
   { kind:'app', tag:'work', m:true, c1:'#C2570A', c2:'#F2A15C', badge:'농가 업무 앱 시안', title:'택배송장 자동만들기', line:'카톡 캡처·손글씨 주문서 사진을 올리면 택배 송장 엑셀이 완성돼요. 농산물 택배 발송 농가용.', url:'works/parcel-app/index.html', shot:'parcel-m.jpg', when:'2026.11' },
   { kind:'app', tag:'work', badge:'업무 도구', title:'제주소셜농부 비서실', line:'강의·회의·발송·콘텐츠 일정을 한 화면에서 보는 나만의 업무 오피스.', url:BASE+'jejusns/office/', shot:'office.jpg', when:'2026.11' },
@@ -585,13 +592,15 @@ const BEST = [
   ['북촌 아라파파', '바다 앞 카페의 분위기를 휴대폰에서 먼저', '바다 사진을 크게 쓰고 메뉴와 오시는 길을 바로 찾게 한 카페 홈페이지예요.'],
   ['택배송장 자동만들기', '손글씨 주문서를 송장 엑셀로', '카톡 캡처나 손글씨 주문서 사진을 올리면 택배 송장 엑셀을 만들어 주는 농가용 앱이에요.'],
 ];
-document.getElementById('bestList').innerHTML = BEST.map(([title,head,text]) => {
+const wide = ([title,head,text]) => {
   const i = WORKS.findIndex(w => w.title === title), w = WORKS[i]; if (!w) return '';
   return `<a class="card bcard" data-i="${i}" href="${esc(w.url)}" target="_blank" rel="noopener">${thumb(w)}</div>
-  <div class="body"><span class="bname">${esc(title)}</span><h3>${esc(head)}</h3><p>${esc(text)}</p><span class="go">화면 둘러보기</span></div></a>`;
-}).join('');
+  <div class="body"><span class="bname">${esc(title)}</span><h3>${esc(head)}</h3><p>${esc(text)}</p><span class="go">${w.kind==='edu'?'교재 넘겨 보기':'화면 둘러보기'}</span></div></a>`;
+};
+document.getElementById('bestList').innerHTML = BEST.map(wide).join('');
+document.getElementById('eduList').innerHTML = WORKS.filter(w => w.kind==='edu').map(w => wide([w.title,w.head,w.line])).join('');
 render('webGrid','web'); render('appGrid','app');
-document.getElementById('countWorks').textContent = WORKS.length + '개';
+document.getElementById('countWorks').textContent = WORKS.filter(w => w.kind!=='edu').length + '개';
 
 document.querySelectorAll('[data-brand]').forEach(el => el.textContent = BRAND.name);
 document.querySelectorAll('[data-tagline]').forEach(el => el.textContent = BRAND.tagline);
